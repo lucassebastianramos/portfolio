@@ -16,6 +16,10 @@ npm run dev
 - `src/components/liquid-glass`: superficie de vidrio.
 - `DESIGN.md`: reglas de diseño y de textos.
 
+## Enlaces en inglés
+
+`?lang=en` abre el sitio o el CV en inglés: `lucassramos.codekatzen.dev/?lang=en`, `lucassramos.codekatzen.dev/cv?lang=en`.
+
 ## Regenerar los PDF y la imagen para redes
 
 Después de editar el CV o las capturas, con el sitio compilado y corriendo, y Playwright instalado:

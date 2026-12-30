@@ -1,5 +1,5 @@
 /**
- * Physically-inspired Apple Liquid Glass optical map generator.
+ * Generates the images behind the Liquid Glass effect.
  *
  * Computes a 2D convex squircle bezel height field and applies Snell's Law
  * (n1 * sin(theta_i) = n2 * sin(theta_t), crown glass n2 = 1.52) to encode:
@@ -8,8 +8,7 @@
  *   2. A directional specular rim highlight DataURL simulating physical light
  *      catching the curved bezel.
  *
- * Results are cached in-memory by quantized geometry keys so scroll and
- * interaction stay locked at 60fps with zero per-frame canvas work.
+ * Results are cached by size, so nothing is redrawn while scrolling.
  */
 
 export interface LiquidGlassMaps {
@@ -125,7 +124,7 @@ export function generateLiquidGlassMaps(params: MapParams): LiquidGlassMaps {
   const cached = mapCache.get(cacheKey);
   if (cached) return cached;
 
-  // Downsample internal canvas cleanly if element is large (fast & silky smooth)
+  // Large elements use a smaller canvas; the browser scales it up
   const maxDim = 320;
   const ratio = Math.min(1, maxDim / Math.max(rawW, rawH));
   const cw = Math.max(24, Math.round(rawW * ratio));
@@ -181,7 +180,7 @@ export function generateLiquidGlassMaps(params: MapParams): LiquidGlassMaps {
   const dData = dispImg.data;
   const sData = specImg.data;
 
-  // Primary Apple-like top-left studio light + subtle counter-key bottom-right
+  // Main light from the top left, weaker one from the bottom right
   const lx1 = -0.62;
   const ly1 = -0.78;
   const lx2 = 0.56;

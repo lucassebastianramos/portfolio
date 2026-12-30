@@ -105,7 +105,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
     };
   }, [scrollLocked, commandOpen]);
 
-  // Global Cmd+K / Ctrl+K shortcut for Spotlight palette
+  // Cmd+K / Ctrl+K opens the search palette
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {

@@ -144,6 +144,14 @@ export const UI_COPY = {
       sendEmail: { es: "Escribirme", en: "Email me" },
     },
   },
+  notFound: {
+    title: { es: "Esta página no existe", en: "This page doesn't exist" },
+    body: {
+      es: "El enlace puede estar mal escrito o apuntar a algo que ya no está.",
+      en: "The link may be mistyped, or point to something that has moved.",
+    },
+    home: { es: "Ir al inicio", en: "Go to the home page" },
+  },
   command: {
     label: { es: "Buscar en el sitio", en: "Search this site" },
     placeholder: { es: "Buscar sección, proyecto o acción", en: "Search sections, projects or actions" },
@@ -201,7 +209,7 @@ export const PROJECTS: ProjectItem[] = [
     year: "2025 – 2026",
     category: "production",
     featured: true,
-    organization: { es: 'E.E.S.T. N°7 "Manuel Sadosky"', en: 'E.E.S.T. No. 7 "Manuel Sadosky"' },
+    organization: { es: 'E.E.S.T. N°7 “Manuel Sadosky”', en: 'E.E.S.T. No. 7 “Manuel Sadosky”' },
     summary: {
       es: "Rehíce el sitio de la escuela donde me recibí y lo puse en producción en tecnica7ldz.edu.ar, con acceso de usuarios y un asistente que responde consultas.",
       en: "I rebuilt the website of the school I graduated from and put it into production at tecnica7ldz.edu.ar, with user accounts and an assistant that answers questions.",
@@ -494,7 +502,7 @@ export const EXPERIENCE: ExperienceItem[] = [
   {
     id: "tecnica7-infra",
     role: { es: "Administrador de infraestructura IT", en: "IT infrastructure administrator" },
-    organization: 'E.E.S.T. N°7 "Manuel Sadosky"',
+    organization: 'E.E.S.T. N°7 “Manuel Sadosky”',
     period: { es: "Oct 2023 – Dic 2025", en: "Oct 2023 – Dec 2025" },
     location: { es: "Banfield, presencial", en: "Banfield, on-site" },
     bullets: {
@@ -558,7 +566,7 @@ export const EDUCATION: EducationItem[] = [
   },
   {
     degree: { es: "Técnico en Programación", en: "Programming Technician" },
-    institution: 'E.E.S.T. N°7 "Manuel Sadosky", Banfield',
+    institution: 'E.E.S.T. N°7 “Manuel Sadosky”, Banfield',
     period: { es: "2019 – 2025", en: "2019 – 2025" },
   },
   {

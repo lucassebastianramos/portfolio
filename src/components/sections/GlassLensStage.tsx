@@ -7,7 +7,8 @@ import { useApp } from "@/components/providers/AppProviders";
 import { PROJECTS, t, type ProjectItem } from "@/data/portfolio";
 
 const LENS_SIZE = 148;
-const STAGE_IDS = ["timbrarg-urgrowup", "tecnica7-web", "estetica-javo"];
+// Not the featured projects: those are shown large right below the hero.
+const STAGE_IDS = ["estetica-javo", "bulonarg-shop", "san-lucas-pwa"];
 const STAGE_PROJECTS = STAGE_IDS.flatMap((id) => PROJECTS.filter((p) => p.id === id));
 
 interface GlassLensStageProps {
@@ -61,7 +62,7 @@ export function GlassLensStage({ onSelectProject }: GlassLensStageProps) {
       <div
         ref={lensRef}
         aria-hidden="true"
-        className="pointer-events-none absolute left-[47%] top-[20%] z-10"
+        className="pointer-events-none absolute left-[calc(70%-74px)] top-[calc(43%-74px)] z-10 lg:top-[calc(53%-74px)]"
       >
         <LiquidGlassSurface
           variant="lens"

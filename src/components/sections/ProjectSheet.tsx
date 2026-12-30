@@ -60,7 +60,12 @@ export function ProjectSheet({ project, onClose }: ProjectSheetProps) {
               <X aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={1.9} />
             </button>
 
-            <div className="flex-1 overflow-y-auto overscroll-contain px-6 pb-8 pt-7 sm:px-8">
+            <div
+              role="region"
+              aria-labelledby="project-sheet-title"
+              tabIndex={0}
+              className="flex-1 overflow-y-auto overscroll-contain px-6 pb-8 pt-7 outline-offset-[-2px] sm:px-8"
+            >
               <p className="pr-12 text-sm text-ink-tertiary">
                 {t(project.organization, locale)}, {project.year}
               </p>

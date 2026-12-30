@@ -22,7 +22,7 @@
   --accent-soft: rgba(0, 102, 204, 0.08);
   --accent-ink: #ffffff;
 
-  /* Apple Liquid Glass — Optical Porcelain calibration */
+  /* Glass, light mode */
   --glass-bg: rgba(255, 255, 255, 0.78);
   --glass-bg-dock: rgba(252, 252, 250, 0.64);
   --glass-bg-lens: rgba(255, 255, 255, 0.04);
@@ -58,7 +58,7 @@
   --accent-soft: rgba(59, 158, 255, 0.13);
   --accent-ink: #07131f;
 
-  /* Apple Liquid Glass — Obsidian Titanium calibration */
+  /* Glass, dark mode */
   --glass-bg: rgba(20, 23, 29, 0.80);
   --glass-bg-dock: rgba(18, 20, 26, 0.66);
   --glass-bg-lens: rgba(255, 255, 255, 0.03);
@@ -104,12 +104,15 @@ body {
   background-color: var(--bg-canvas);
   color: var(--ink-primary);
   font-family: var(--font-sans);
+  /* Plus Jakarta Sans has a narrow space; words run together without this. */
+  word-spacing: 0.06em;
   overflow-x: clip;
   transition: background-color 240ms cubic-bezier(0.16, 1, 0.3, 1), color 240ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+[role="region"]:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
@@ -119,9 +122,7 @@ button:focus-visible {
   color: var(--accent-ink);
 }
 
-/* ============================================================================
-   APPLE LIQUID GLASS OPTICAL LAYERS
-   ============================================================================ */
+/* Liquid Glass */
 
 .liquid-glass-surface {
   --lg-mx: 50%;
@@ -236,6 +237,7 @@ button:focus-visible {
     max-width: none !important;
     height: 296mm;
     padding: 11mm 15mm !important;
+    line-height: 1.35;
     box-shadow: none !important;
     border: none !important;
     border-radius: 0 !important;

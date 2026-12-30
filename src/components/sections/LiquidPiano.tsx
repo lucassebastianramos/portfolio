@@ -92,7 +92,7 @@ export function LiquidPiano() {
     demoTimersRef.current = timers;
   }, [isPlayingDemo, stopDemo, triggerNote]);
 
-  // Release pointer glissando cleanly on window pointerup
+  // End a glissando wherever the pointer is released
   useEffect(() => {
     const onPointerUp = () => setIsPointerDown(false);
     window.addEventListener("pointerup", onPointerUp);
@@ -199,7 +199,7 @@ export function LiquidPiano() {
                 : "Interactive one-octave piano keyboard"
             }
           >
-            {/* White ivory/porcelain keys */}
+            {/* White keys */}
             <div className="grid grid-cols-8 gap-1.5">
               {WHITE_KEYS.map((key) => {
                 const isPressed = activeNotes.has(key.note);
@@ -226,7 +226,7 @@ export function LiquidPiano() {
                         : "border-hairline-strong bg-surface shadow-[0_4px_10px_-4px_rgba(17,18,20,0.14),inset_0_-3px_0_rgba(17,18,20,0.06)] hover:bg-elevated dark:bg-[#1b1f26] dark:shadow-[0_6px_14px_-4px_rgba(0,0,0,0.55),inset_0_-3px_0_rgba(0,0,0,0.45)]"
                     }`}
                   >
-                    {/* Subtle optical indicator dot */}
+                    {/* Pressed indicator */}
                     <span
                       className={`mb-2 h-1.5 w-1.5 rounded-full transition-all duration-100 ${
                         isPressed ? "scale-125 bg-accent" : "bg-transparent group-hover:bg-ink-tertiary/35"
@@ -247,7 +247,7 @@ export function LiquidPiano() {
               })}
             </div>
 
-            {/* Black obsidian accidental keys (positioned over exact white-key boundaries) */}
+            {/* Black keys, centered on the gaps between white keys */}
             <div className="pointer-events-none absolute inset-x-0 top-0 h-[62%]">
               {SHARP_KEYS.map((key) => {
                 const isPressed = activeNotes.has(key.note);

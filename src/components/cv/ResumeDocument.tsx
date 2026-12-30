@@ -39,11 +39,6 @@ function Entry({ title, detail, period }: { title: string; detail?: string; peri
 export function ResumeDocument() {
   const { locale, setLocale } = useApp();
 
-  React.useEffect(() => {
-    const lang = new URLSearchParams(window.location.search).get("lang");
-    if (lang === "en" || lang === "es") setLocale(lang);
-  }, [setLocale]);
-
   const data = RESUME[locale];
   const contact = [
     { label: PROFILE.email, href: `mailto:${PROFILE.email}` },
@@ -105,7 +100,7 @@ export function ResumeDocument() {
           <ul className="flex flex-wrap gap-x-[1.3em]">
             {contact.map((item) => (
               <li key={item.href}>
-                <a href={item.href} className="whitespace-nowrap text-[#0058b0] hover:underline">
+                <a href={item.href} className="inline-block whitespace-nowrap py-1 text-[#0058b0] hover:underline print:py-0">
                   {item.label}
                 </a>
               </li>
@@ -114,6 +109,17 @@ export function ResumeDocument() {
         </header>
 
         <p className="mt-[0.9em]">{data.summary}</p>
+
+        <Section title={data.sections.skills}>
+          <div className="space-y-[0.2em]">
+            {data.skills.map((row) => (
+              <p key={row.label}>
+                <span className="font-semibold text-[#111214]">{row.label}: </span>
+                {row.value}
+              </p>
+            ))}
+          </div>
+        </Section>
 
         <Section title={data.sections.experience}>
           <div className="space-y-[0.7em]">
@@ -138,7 +144,7 @@ export function ResumeDocument() {
                 {project.url && (
                   <>
                     {" ("}
-                    <a href={project.url} className="text-[#0058b0] hover:underline">
+                    <a href={project.url} className="text-[#0058b0] underline underline-offset-2">
                       {project.urlLabel}
                     </a>
                     )
@@ -165,17 +171,6 @@ export function ResumeDocument() {
                 <p>{cred.name}</p>
                 <span className="shrink-0 tabular-nums">{cred.period}</span>
               </div>
-            ))}
-          </div>
-        </Section>
-
-        <Section title={data.sections.skills}>
-          <div className="space-y-[0.2em]">
-            {data.skills.map((row) => (
-              <p key={row.label}>
-                <span className="font-semibold text-[#111214]">{row.label}: </span>
-                {row.value}
-              </p>
             ))}
           </div>
         </Section>

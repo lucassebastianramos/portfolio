@@ -42,6 +42,8 @@ const themeInitScript = `
     const theme = t === "dark" ? "dark" : "light";
     document.documentElement.dataset.theme = theme;
     document.documentElement.classList.toggle("dark", theme === "dark");
+    const q = new URLSearchParams(location.search).get("lang");
+    if (q === "en" || q === "es") localStorage.setItem("lsr-locale", q);
     const l = localStorage.getItem("lsr-locale");
     if (l === "en" || l === "es") document.documentElement.lang = l;
   } catch {}

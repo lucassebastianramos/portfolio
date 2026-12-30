@@ -53,7 +53,7 @@ export const RESUME: Record<Locale, ResumeContent> = {
       },
       {
         role: "Administrador de infraestructura IT",
-        org: "E.E.S.T. N°7 \"Manuel Sadosky\"",
+        org: "E.E.S.T. N°7 “Manuel Sadosky”",
         period: "Oct 2023 – Dic 2025",
         bullets: [
           "Administré servidores Windows Server 2025 y Ubuntu Server, bases PostgreSQL, servicios en Docker y el dominio de la escuela en Cloudflare.",
@@ -89,7 +89,7 @@ export const RESUME: Record<Locale, ResumeContent> = {
       },
       {
         degree: "Técnico en Programación",
-        school: "E.E.S.T. N°7 \"Manuel Sadosky\", Banfield",
+        school: "E.E.S.T. N°7 “Manuel Sadosky”, Banfield",
         period: "2019 – 2025",
       },
       {
@@ -153,7 +153,7 @@ export const RESUME: Record<Locale, ResumeContent> = {
       },
       {
         role: "IT infrastructure administrator",
-        org: "E.E.S.T. No. 7 \"Manuel Sadosky\" (technical school)",
+        org: "E.E.S.T. No. 7 “Manuel Sadosky” (technical school)",
         period: "Oct 2023 – Dec 2025",
         bullets: [
           "Ran Windows Server 2025 and Ubuntu Server machines, PostgreSQL databases, Docker services and the school's domain in Cloudflare.",

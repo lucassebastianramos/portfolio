@@ -50,10 +50,9 @@ const VARIANT_CONFIG: Record<
 };
 
 /**
- * Apple Liquid Glass functional-layer surface.
- *
- * Strictly follows Apple HIG: designed for floating navigation, controls,
- * segmented bars, interactive optical lenses, command palettes and sheet chrome.
+ * Glass surface for elements that float over content (see DESIGN.md).
+ * Chromium refracts the backdrop with an SVG displacement map; Safari and
+ * Firefox don't support that, so they get blur and saturation instead.
  */
 export function LiquidGlassSurface({
   children,
@@ -157,7 +156,10 @@ export function LiquidGlassSurface({
     ? undefined
     : useSvgRefraction
       ? `url(#${filterId}) saturate(${cfg.saturate}%)`
-      : `blur(${Math.max(12, cfg.blur * 3.4)}px) saturate(${cfg.saturate}%)`;
+      : variant === "lens"
+        ? // Without refraction the lens stays clear: blurring would hide what it points at.
+          `brightness(1.12) saturate(${cfg.saturate}%)`
+        : `blur(${cfg.blur * 3.4}px) saturate(${cfg.saturate}%)`;
 
   const Component = as as React.ElementType;
 
@@ -271,7 +273,7 @@ export function LiquidGlassSurface({
         </svg>
       )}
 
-      {/* Optical backdrop refraction & vibrancy layer */}
+      {/* Backdrop */}
       <span
         aria-hidden="true"
         className="liquid-glass-backdrop pointer-events-none absolute inset-0 -z-20"
@@ -282,7 +284,7 @@ export function LiquidGlassSurface({
         }}
       />
 
-      {/* Specular curved bezel caustic overlay */}
+      {/* Edge highlight */}
       {maps?.specularUrl && !reducedOptical && (
         <span
           aria-hidden="true"
@@ -304,7 +306,7 @@ export function LiquidGlassSurface({
         />
       )}
 
-      {/* Crisp meniscus inner edge ring */}
+      {/* Border */}
       <span
         aria-hidden="true"
         className="liquid-glass-meniscus pointer-events-none absolute inset-0 z-20"

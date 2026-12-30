@@ -68,11 +68,11 @@ export function FloatingGlassNav() {
           bezelWidth={15}
           className="pointer-events-auto w-full max-w-[920px]"
         >
-          <div className="flex h-13 items-center justify-between gap-2 px-2.5 sm:px-3.5">
+          <div className="flex h-13 items-center justify-between gap-1 px-2 sm:gap-2 sm:px-3.5">
             {/* Name */}
             <a
               href="#top"
-              className="group flex items-center gap-2.5 rounded-full px-2.5 py-1.5 transition-colors hover:bg-black/5 dark:hover:bg-white/8"
+              className="flex items-center rounded-full px-2 py-2 sm:px-2.5 transition-colors hover:bg-black/5 dark:hover:bg-white/8"
             >
               <span className="whitespace-nowrap text-sm font-semibold tracking-[-0.01em] text-ink">
                 Lucas Ramos
@@ -110,7 +110,7 @@ export function FloatingGlassNav() {
             </div>
 
             {/* Controls */}
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1 sm:gap-1.5">
               {/* Language */}
               <div
                 role="group"
@@ -125,7 +125,7 @@ export function FloatingGlassNav() {
                       type="button"
                       aria-pressed={active}
                       onClick={() => setLocale(code)}
-                      className={`relative cursor-pointer rounded-full px-2 py-1 text-xs font-medium uppercase transition-colors ${
+                      className={`relative cursor-pointer rounded-full px-2 py-1.5 text-xs font-medium uppercase transition-colors ${
                         active ? "text-ink" : "text-ink/75 hover:text-ink"
                       }`}
                     >
@@ -152,7 +152,7 @@ export function FloatingGlassNav() {
                 onClick={toggleTheme}
                 aria-label={t(UI_COPY.command.toggleTheme, locale)}
                 title={t(UI_COPY.command.toggleTheme, locale)}
-                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-ink/85 transition-colors hover:bg-black/6 hover:text-ink dark:hover:bg-white/12"
+                className="flex h-9 w-8 cursor-pointer max-[359px]:hidden items-center justify-center rounded-full text-ink/85 transition-colors sm:w-9 hover:bg-black/6 hover:text-ink dark:hover:bg-white/12"
               >
                 {theme === "light" ? (
                   <Moon className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -165,7 +165,7 @@ export function FloatingGlassNav() {
                 type="button"
                 onClick={() => setCommandOpen(true)}
                 aria-label={t(UI_COPY.command.label, locale)}
-                className="hidden h-8 w-8 cursor-pointer items-center justify-center rounded-full text-ink/85 transition-colors hover:bg-black/6 hover:text-ink sm:flex dark:hover:bg-white/12"
+                className="hidden h-9 w-9 cursor-pointer items-center justify-center rounded-full text-ink/85 transition-colors hover:bg-black/6 hover:text-ink sm:flex dark:hover:bg-white/12"
               >
                 <Search className="h-4 w-4" strokeWidth={1.75} />
               </button>
@@ -173,7 +173,7 @@ export function FloatingGlassNav() {
               {/* Direct link to CV */}
               <Link
                 href="/cv"
-                className="flex h-8 items-center rounded-full bg-ink px-3.5 text-sm font-medium text-canvas transition-opacity hover:opacity-88"
+                className="flex h-9 items-center rounded-full bg-ink px-3 sm:px-3.5 text-sm font-medium text-canvas transition-opacity hover:opacity-88"
               >
                 <span>{t(UI_COPY.nav.cv, locale)}</span>
               </Link>
@@ -192,7 +192,7 @@ export function FloatingGlassNav() {
           bezelWidth={14}
           className="pointer-events-auto"
         >
-          <div className="flex items-center gap-1 px-2 py-1.5">
+          <div className="flex items-center px-1 py-1">
             {NAV_SECTIONS.filter((s) => s.icon !== null).map((item) => {
               const Icon = item.icon!;
               const isActive = activeSection === item.id;
@@ -201,8 +201,8 @@ export function FloatingGlassNav() {
                   key={item.id}
                   href={`#${item.id}`}
                   aria-label={t(UI_COPY.nav[item.key], locale)}
-                    aria-current={isActive ? "location" : undefined}
-                  className={`relative flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium transition-colors ${
+                  aria-current={isActive ? "location" : undefined}
+                  className={`relative flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-full px-3 text-xs font-medium transition-colors ${
                     isActive ? "text-ink" : "text-ink/85"
                   }`}
                 >
@@ -226,7 +226,7 @@ export function FloatingGlassNav() {
               type="button"
               onClick={() => setCommandOpen(true)}
               aria-label={t(UI_COPY.command.label, locale)}
-              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-ink/85 hover:text-ink"
+              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-ink/85 hover:text-ink"
             >
               <Search className="h-4 w-4" strokeWidth={1.8} />
             </button>

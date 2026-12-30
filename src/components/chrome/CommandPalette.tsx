@@ -67,7 +67,7 @@ export function CommandPalette({ onSelectProject }: CommandPaletteProps) {
           aria-modal="true"
           aria-label={t(UI_COPY.command.label, locale)}
         >
-          {/* Dimming optical veil */}
+          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

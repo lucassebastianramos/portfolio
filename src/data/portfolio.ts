@@ -5,31 +5,24 @@ export interface LocalizedText {
   en: string;
 }
 
-export type ProjectCategory = "production" | "architecture" | "private";
+export type ProjectCategory = "production" | "other" | "private";
 
 export interface ProjectItem {
   id: string;
-  index: string;
   title: string;
   subtitle: LocalizedText;
   year: string;
   category: ProjectCategory;
   featured?: boolean;
-  visibility: "public" | "client" | "private";
   organization: LocalizedText;
   summary: LocalizedText;
   problem: LocalizedText;
-  architecture: LocalizedText;
-  highlights: {
-    es: string[];
-    en: string[];
-  };
+  build: LocalizedText;
   stack: string[];
   repoUrl?: string;
   liveUrl?: string;
   image?: string;
   imageAlt?: LocalizedText;
-  diagramNodes: string[];
 }
 
 export interface ExperienceItem {
@@ -38,12 +31,7 @@ export interface ExperienceItem {
   organization: string;
   period: LocalizedText;
   location: LocalizedText;
-  tag: LocalizedText;
-  bullets: {
-    es: string[];
-    en: string[];
-  };
-  stack: string[];
+  bullets: { es: string[]; en: string[] };
 }
 
 export interface TechSpecRow {
@@ -55,7 +43,6 @@ export interface CredentialItem {
   title: LocalizedText;
   issuer: string;
   year: string;
-  highlight?: boolean;
   verifyUrl?: string;
 }
 
@@ -63,18 +50,13 @@ export interface EducationItem {
   degree: LocalizedText;
   institution: string;
   period: LocalizedText;
-  note: LocalizedText;
+  note?: LocalizedText;
 }
 
 export const PROFILE = {
   name: "Lucas Sebastián Ramos",
-  shortName: "LSR",
   email: "lucassramos@uade.edu.ar",
-  phone: "(11) 3586-8766",
-  location: {
-    es: "Buenos Aires, Argentina",
-    en: "Buenos Aires, Argentina",
-  },
+  phone: "+54 11 3586-8766",
   cvLocation: "José Mármol, Buenos Aires, Argentina",
   githubHandle: "lucassebastianramos",
   githubUrl: "https://github.com/lucassebastianramos",
@@ -88,158 +70,93 @@ export const PROFILE = {
 export const UI_COPY = {
   nav: {
     work: { es: "Proyectos", en: "Work" },
-    experience: { es: "Trayectoria", en: "Experience" },
-    specs: { es: "Stack", en: "Specs" },
-    perspective: { es: "Lado B", en: "Beyond" },
+    experience: { es: "Experiencia", en: "Experience" },
+    specs: { es: "Formación", en: "Background" },
+    music: { es: "Música", en: "Music" },
     contact: { es: "Contacto", en: "Contact" },
     cv: { es: "CV", en: "Resume" },
   },
   hero: {
-    eyebrow: {
-      es: "Ing. Informática (UADE · 2° año) · OCI Certified · Python, SQL & Cloud",
-      en: "Computer Engineering (UADE · 2nd Year) · OCI Certified · Python, SQL & Cloud",
-    },
-    headlinePrefix: {
-      es: "Arquitectura de software y sistemas web",
-      en: "Software architecture & web systems",
-    },
-    headlineItalic: {
-      es: "en producción.",
-      en: "built to ship.",
+    headline: {
+      es: "Desarrollo sistemas web y me ocupo de que sigan funcionando.",
+      en: "I build web systems and keep them running.",
     },
     lead: {
-      es: "Soy Lucas Sebastián Ramos — Técnico en Programación y estudiante de Ingeniería Informática (1er año completado en UADE). Diseño backends limpios, automatizaciones y agentes en Python/Node.js, análisis de datos SQL, integraciones de IA aplicada e infraestructura Linux/Oracle Cloud.",
-      en: "I'm Lucas Sebastián Ramos — Technical Programmer and Computer Engineering student (2nd year at UADE) in Buenos Aires. I build clean backends, Python/Node.js automation pipelines, SQL data workflows, applied AI integrations, and Linux/Oracle Cloud infrastructure.",
+      es: "Soy Lucas Ramos, técnico en programación y estudiante de Ingeniería Informática en UADE. Trabajo con TypeScript, React, Node.js, Python y PostgreSQL, y administro los servidores Linux donde corren mis proyectos.",
+      en: "I'm Lucas Ramos, a programming technician and Computer Engineering student at UADE in Buenos Aires. I work with TypeScript, React, Node.js, Python and PostgreSQL, and I run the Linux servers my projects live on.",
     },
-    ctaPrimary: { es: "Explorar proyectos", en: "Explore work" },
-    ctaCv: { es: "Ver CV (1 pág.)", en: "View 1-page CV" },
-    specimenCaption: {
-      es: "Lente óptico Liquid Glass interactivo — arrastrá o pasá el cursor",
-      en: "Interactive Liquid Glass optical lens — drag or hover across grid",
-    },
-    specimenTag: {
-      es: "LEY DE SNELL · n = 1.52",
-      en: "SNELL'S LAW · n = 1.52",
-    },
+    ctaPrimary: { es: "Ver proyectos", en: "See my work" },
+    ctaCv: { es: "Ver CV", en: "View resume" },
   },
   sections: {
     work: {
-      index: "01",
-      title: { es: "Sistemas & Casos de Estudio", en: "Selected Systems & Case Studies" },
+      title: { es: "Proyectos", en: "Work" },
       subtitle: {
-        es: "Software real en producción, automatización cloud y arquitectura de ingeniería. Hacé clic en cualquier proyecto para inspeccionar su arquitectura.",
-        en: "Production software, cloud automation, and engineering architecture. Select any entry to inspect the full technical breakdown.",
+        es: "Sistemas para clientes, instituciones y equipos. En cada uno cuento qué problema había y cómo lo resolví.",
+        en: "Systems for clients, institutions and teams. Each one explains the problem and how I solved it.",
       },
+      filterLabel: { es: "Filtrar proyectos", en: "Filter projects" },
       filters: {
         all: { es: "Todos", en: "All" },
         production: { es: "Producción", en: "Production" },
-        architecture: { es: "Arquitectura", en: "Architecture" },
+        other: { es: "Otros", en: "Other" },
         private: { es: "Privados", en: "Private" },
       },
-      inspect: { es: "Inspeccionar arquitectura", en: "Inspect architecture" },
-      flagship: { es: "Caso destacado", en: "Flagship system" },
-      privateBadge: { es: "Caso privado", en: "Private case" },
-      liveBadge: { es: "En producción", en: "Live" },
-      repoLink: { es: "Ver repositorio", en: "Repository" },
-      liveLink: { es: "Sitio en vivo", en: "Live site" },
-      codePrivateNote: {
-        es: "Repositorio privado bajo confidencialidad de cliente/equipo.",
-        en: "Private repository under client/team confidentiality.",
-      },
-      drawer: {
-        problem: { es: "Desafío", en: "Problem" },
-        architecture: { es: "Arquitectura y Decisiones", en: "Architecture & Decisions" },
-        highlights: { es: "Aportes Clave", en: "Key Contributions" },
-        topology: { es: "Flujo del Sistema", en: "System Topology" },
-        stack: { es: "Stack Técnico", en: "Technical Stack" },
+      open: { es: "Ver detalle", en: "Read more" },
+      repoLink: { es: "Repositorio", en: "Repository" },
+      liveLink: { es: "Ver sitio", en: "Visit site" },
+      codePrivateNote: { es: "El código es privado.", en: "The code is private." },
+      sheet: {
+        problem: { es: "El problema", en: "The problem" },
+        build: { es: "Cómo está hecho", en: "How it works" },
+        stack: { es: "Tecnologías", en: "Technologies" },
         close: { es: "Cerrar", en: "Close" },
       },
     },
     experience: {
-      index: "02",
-      title: { es: "Trayectoria", en: "Experience" },
-      subtitle: {
-        es: "Experiencia combinando ingeniería backend, automatización CRM, infraestructura Linux/Cloud y liderazgo en instituciones educativas y sector público.",
-        en: "Hands-on delivery across backend engineering, CRM automation, Linux/Cloud infrastructure, and institutional leadership.",
-      },
+      title: { es: "Experiencia", en: "Experience" },
     },
     specs: {
-      index: "03",
-      title: { es: "Especificaciones Técnicas & Credenciales", en: "Technical Specs & Credentials" },
-      subtitle: {
-        es: "Herramientas que uso en sistemas reales, formación universitaria y certificaciones verificables.",
-        en: "Production toolkit, formal engineering education, and verifiable credentials.",
-      },
-      matrixTitle: { es: "Matriz de Ingeniería", en: "Engineering Matrix" },
-      educationTitle: { es: "Formación Académica", en: "Education" },
-      credentialsTitle: { es: "Reconocimientos & Certificaciones Clave", en: "Honors & Key Credentials" },
+      title: { es: "Tecnologías y formación", en: "Technologies and education" },
+      educationTitle: { es: "Educación", en: "Education" },
+      credentialsTitle: { es: "Certificaciones y premios", en: "Certifications and awards" },
       verify: { es: "Verificar", en: "Verify" },
     },
-    perspective: {
-      index: "04",
-      title: { es: "Más allá del código", en: "Beyond the compiler" },
-      headline: {
-        es: "La misma precisión armónica del conservatorio, llevada a la ingeniería de sistemas.",
-        en: "The structural discipline of classical music, applied to software engineering.",
+    music: {
+      title: { es: "También estudio piano y canto", en: "I also study piano and voice" },
+      body: {
+        es: "Desde 2022 curso el Profesorado de Instrumento en el Conservatorio Julián Aguirre, en paralelo con la programación. Este piano genera el sonido en el navegador: se toca con el mouse, con el dedo o con las teclas A a K.",
+        en: "Since 2022 I've been working towards a music teaching degree at the Julián Aguirre conservatory, alongside programming. This piano makes its sound in the browser: play it with your mouse, a finger or the A to K keys.",
       },
-      bodyPrimary: {
-        es: "Desde 2022 curso el Profesorado de Piano y Canto Superior en el Conservatorio de Música Clásica Julián Aguirre en paralelo a mi formación técnica y universitaria. Estudiar teoría musical, contrapunto y ejecución me enseñó a pensar en capas, ritmo, silencios y claridad estructural: exactamente lo que define a un buen sistema de software.",
-        en: "Since 2022 I have been pursuing a Classical Piano & Vocal teaching degree at Conservatorio Julián Aguirre alongside software engineering. Studying counterpoint, structure, and live performance trained my ear for rhythm, clarity, and discipline — the exact qualities that make software resilient.",
-      },
-      bodySecondary: {
-        es: "También creo en la tecnología como puente real de oportunidades: acompaño comunidades educativas desde Junior Achievement Argentina, colaboro como voluntario en Estudiantes Organizados y participé como mentor en Oracle Discover Data. Mi filosofía de desarrollo es directa: primero funciona, después lo entendemos a fondo, después lo llevamos al nivel de excelencia.",
-        en: "I also treat technology as a lever for real opportunity: coordinating school networks at Junior Achievement Argentina, volunteering with Estudiantes Organizados, and mentoring student teams at Oracle Discover Data. My build philosophy stays grounded: make it work cleanly, understand every layer, then refine until it feels effortless.",
-      },
-      pillars: {
-        es: [
-          { label: "Conservatorio Julián Aguirre", detail: "Piano & Canto Superior · 2022 – Actualidad" },
-          { label: "Comunidad & Mentoría", detail: "Junior Achievement · Oracle Discover Data · Estudiantes Organizados" },
-          { label: "Idiomas", detail: "Español Nativo · Inglés B2 (Upper-Intermediate) · Alemán básico" },
-        ],
-        en: [
-          { label: "Conservatorio Julián Aguirre", detail: "Classical Piano & Voice · 2022 – Present" },
-          { label: "Community & Mentorship", detail: "Junior Achievement · Oracle Discover Data · Estudiantes Organizados" },
-          { label: "Languages", detail: "Spanish Native · English B2 (Upper-Intermediate) · Basic German" },
-        ],
+      community: {
+        es: "También soy voluntario en Estudiantes Organizados y fui mentor de equipos de estudiantes en Discover Data, de Oracle.",
+        en: "I also volunteer with Estudiantes Organizados and have mentored student teams in Oracle's Discover Data program.",
       },
     },
     contact: {
-      index: "05",
-      title: { es: "Conversemos", en: "Let's talk" },
-      headline: {
-        es: "Disponible para roles Backend, Full-Stack y Cloud Engineering.",
-        en: "Open to Backend, Full-Stack & Cloud Engineering roles.",
-      },
+      title: { es: "Hablemos", en: "Get in touch" },
       subtitle: {
-        es: "Ya sea para sumarme a un equipo de producto, diseñar una arquitectura backend o colaborar en un proyecto ambicioso, escribime directo.",
-        en: "Whether you're hiring for an engineering team, architecting a production platform, or exploring a collaboration, reach out directly.",
+        es: "Busco un puesto de desarrollo backend o full-stack. También tomo proyectos freelance.",
+        en: "I'm looking for a backend or full-stack developer role. I also take on freelance projects.",
       },
       copyEmail: { es: "Copiar email", en: "Copy email" },
-      emailCopied: { es: "Email copiado al portapapeles", en: "Email copied to clipboard" },
-      sendEmail: { es: "Enviar correo", en: "Send email" },
-      openCv: { es: "Abrir CV 1 página", en: "Open 1-page CV" },
-      footerNote: {
-        es: "Diseñado y construido sin plantillas · Next.js 16 · Apple Liquid Glass óptico.",
-        en: "Designed & engineered from scratch · Next.js 16 · Optical Apple Liquid Glass.",
-      },
+      emailCopied: { es: "Email copiado", en: "Email copied" },
+      sendEmail: { es: "Escribirme", en: "Email me" },
     },
   },
   command: {
-    placeholder: {
-      es: "Buscar sección, proyecto o acción...",
-      en: "Jump to section, project, or action...",
-    },
-    empty: { es: "Sin resultados.", en: "No results found." },
+    label: { es: "Buscar en el sitio", en: "Search this site" },
+    placeholder: { es: "Buscar sección, proyecto o acción", en: "Search sections, projects or actions" },
+    empty: { es: "Sin resultados.", en: "No results." },
     groups: {
-      navigate: { es: "Navegación", en: "Navigation" },
-      actions: { es: "Acciones Rápidas", en: "Quick Actions" },
-      projects: { es: "Casos de Estudio", en: "Case Studies" },
+      navigate: { es: "Secciones", en: "Sections" },
+      actions: { es: "Acciones", en: "Actions" },
+      projects: { es: "Proyectos", en: "Projects" },
     },
-    toggleTheme: { es: "Cambiar apariencia (Claro / Oscuro)", en: "Toggle appearance (Light / Dark)" },
-    toggleLang: { es: "Cambiar idioma (ES / EN)", en: "Switch language (ES / EN)" },
-    copyEmail: { es: "Copiar lucassramos@uade.edu.ar", en: "Copy lucassramos@uade.edu.ar" },
-    openCv: { es: "Abrir CV ATS de 1 página", en: "Open 1-page ATS Resume" },
-    openGithub: { es: "Abrir GitHub (@lucassebastianramos)", en: "Open GitHub (@lucassebastianramos)" },
+    toggleTheme: { es: "Cambiar entre modo claro y oscuro", en: "Switch between light and dark mode" },
+    toggleLang: { es: "Ver en inglés", en: "View in Spanish" },
+    openCv: { es: "Abrir CV", en: "Open resume" },
+    openGithub: { es: "Abrir GitHub", en: "Open GitHub" },
     openLinkedin: { es: "Abrir LinkedIn", en: "Open LinkedIn" },
   },
 } as const;
@@ -247,686 +164,407 @@ export const UI_COPY = {
 export const PROJECTS: ProjectItem[] = [
   {
     id: "timbrarg-urgrowup",
-    index: "01",
     title: "Timbrarg · UrGrowUp",
     subtitle: {
-      es: "SaaS de Timbre Inteligente QR con WebRTC en tiempo real",
-      en: "QR Smart Doorbell SaaS with Real-Time WebRTC",
+      es: "Timbre QR con videollamada en el navegador",
+      en: "QR doorbell with in-browser video calls",
     },
     year: "2026",
     category: "production",
     featured: true,
-    visibility: "public",
-    organization: { es: "Producto SaaS · Open Source", en: "SaaS Product · Open Source" },
+    organization: { es: "Producto SaaS", en: "SaaS product" },
     summary: {
-      es: "Intercomunicador inteligente multi-unidad (edificios, PHs y casas) activado mediante códigos QR dinámicos y hardware serializado, sin requerir apps instaladas para el visitante.",
-      en: "Multi-unit smart intercom for buildings, apartments, and homes activated via serialized dynamic QR codes — zero app install required for visitors.",
+      es: "El visitante escanea un código QR en la puerta y llama al residente desde el navegador, sin instalar nada. Sirve para casas, PH y edificios con varias unidades.",
+      en: "Visitors scan a QR code at the door and call the resident from their browser, with nothing to install. It works for houses and for buildings with several units.",
     },
     problem: {
-      es: "Los porteros eléctricos tradicionales requieren cableado costoso, mantenimiento físico constante y no permiten atender visitantes de forma remota con video y audio en tiempo real.",
-      en: "Traditional building intercoms depend on expensive physical wiring and offer no remote real-time video/audio answering from mobile devices.",
+      es: "Un portero eléctrico necesita cableado y mantenimiento, y sólo se atiende desde adentro. Si no hay nadie en casa, la visita se pierde.",
+      en: "A wired intercom needs cabling and upkeep, and can only be answered from inside. If nobody is home, the visit is missed.",
     },
-    architecture: {
-      es: "Arquitectura SPA en React (Vite) + backend Node 20 con señalización Socket.io para establecer canales WebRTC (video unidireccional en vivo del visitante + audio P2P bidireccional). Persistencia relacional en PostgreSQL 16 con Prisma ORM, alertas instantáneas vía Telegram Bot API y despliegue en contenedores Docker expuestos de forma segura mediante Cloudflare Tunnel.",
-      en: "React (Vite) SPA paired with a Node 20 signaling backend using Socket.io to broker WebRTC streams (one-way live visitor video + bidirectional P2P audio). Backed by PostgreSQL 16 + Prisma ORM, instant Telegram Bot API call dispatch, Docker containers, and secure Cloudflare Tunnel ingress.",
+    build: {
+      es: "El frontend es una SPA en React con Vite. Un backend en Node 20 coordina la llamada por Socket.io, y después el video del visitante y el audio en ambos sentidos viajan por WebRTC entre los dos navegadores. El aviso al residente llega por un bot de Telegram. Los datos están en PostgreSQL 16 con Prisma, y todo corre en Docker publicado con Cloudflare Tunnel.",
+      en: "The frontend is a React SPA built with Vite. A Node 20 backend sets up the call over Socket.io, then the visitor's video and two-way audio travel over WebRTC between both browsers. Residents are notified by a Telegram bot. Data lives in PostgreSQL 16 with Prisma, and everything runs in Docker behind a Cloudflare Tunnel.",
     },
-    highlights: {
-      es: [
-        "Streaming WebRTC en vivo (video visitante + audio bidireccional P2P) con señalización Socket.io.",
-        "Notificaciones instantáneas al residente mediante Telegram Bot API con soporte multi-unidad.",
-        "Stack contenedorizado con Docker, PostgreSQL 16, Prisma ORM y Cloudflare Tunnel en producción.",
-      ],
-      en: [
-        "Real-time WebRTC live visitor video and bidirectional P2P audio via Socket.io signaling.",
-        "Instant resident call notifications via Telegram Bot API with multi-unit building routing.",
-        "Containerized Docker stack with PostgreSQL 16, Prisma ORM, and Cloudflare Tunnel ingress.",
-      ],
-    },
-    stack: ["TypeScript", "React", "Node.js", "WebRTC", "Socket.io", "PostgreSQL 16", "Prisma", "Docker", "Cloudflare Tunnel"],
+    stack: ["TypeScript", "React", "Node.js", "WebRTC", "Socket.io", "PostgreSQL", "Prisma", "Docker", "Cloudflare Tunnel"],
     repoUrl: "https://github.com/lucassebastianramos/URGROWTHPARTNER",
-    liveUrl: "https://urgrowup.com",
-    image: "/projects/timbrarg.png",
+    liveUrl: "https://www.urgrowup.com",
+    image: "/screenshots/timbrarg.png",
     imageAlt: {
-      es: "Captura real de la plataforma Timbrarg — Timbre Inteligente QR con video WebRTC en vivo",
-      en: "Live screenshot of Timbrarg — Smart QR Doorbell SaaS with real-time WebRTC call UI",
+      es: "Página de inicio de Timbrarg, con un cartel QR y la pantalla de una llamada",
+      en: "Timbrarg home page showing a QR sign and a call screen",
     },
-    diagramNodes: ["QR Hardware", "Socket.io Signal", "WebRTC P2P", "Telegram Bot", "PostgreSQL 16"],
   },
   {
     id: "tecnica7-web",
-    index: "02",
-    title: "E.E.S.T. N°7 \"Manuel Sadosky\"",
-    subtitle: {
-      es: "Plataforma Institucional en Producción + Asistente Gemini API",
-      en: "Production Institutional Platform + Gemini API Assistant",
-    },
+    title: "Escuela Técnica N°7 de Banfield",
+    subtitle: { es: "Sitio oficial de la escuela", en: "Official school website" },
     year: "2025 – 2026",
     category: "production",
     featured: true,
-    visibility: "public",
-    organization: { es: "Escuela Técnica N°7 · Banfield", en: "Technical School No. 7 · Banfield" },
+    organization: { es: 'E.E.S.T. N°7 "Manuel Sadosky"', en: 'E.E.S.T. No. 7 "Manuel Sadosky"' },
     summary: {
-      es: "Modernización integral y migración del portal web oficial tecnica7ldz.edu.ar con arquitectura full-stack, autenticación segura, integración de Google Gemini API e infraestructura propia.",
-      en: "Full-stack modernization and production migration of the official school portal tecnica7ldz.edu.ar featuring JWT authentication, Google Gemini API integration, and self-managed infrastructure.",
+      es: "Rehíce el sitio de la escuela donde me recibí y lo puse en producción en tecnica7ldz.edu.ar, con acceso de usuarios y un asistente que responde consultas.",
+      en: "I rebuilt the website of the school I graduated from and put it into production at tecnica7ldz.edu.ar, with user accounts and an assistant that answers questions.",
     },
     problem: {
-      es: "La institución necesitaba reemplazar un sitio estático desactualizado por una plataforma moderna, mantenible y confiable bajo su dominio oficial .edu.ar con gestión de consultas y contenidos.",
-      en: "The school needed to replace an outdated legacy site with a maintainable, resilient full-stack portal under its official .edu.ar domain.",
+      es: "El sitio anterior era estático y estaba desactualizado. La escuela necesitaba uno que se pudiera mantener, con gestión de contenidos y consultas, en su dominio oficial.",
+      en: "The previous site was static and out of date. The school needed one it could maintain, with content and enquiry management, on its official domain.",
     },
-    architecture: {
-      es: "Backend modular en Node.js, Express y TypeScript conectado a PostgreSQL mediante Prisma ORM, autenticación JWT y envío transaccional con Nodemailer. Frontend React + Vite + Tailwind CSS + shadcn/ui con asistente potenciado por Google Gemini API. Desplegado con Docker detrás de reverse proxy Nginx y DNS gestionado en Cloudflare.",
-      en: "Modular Node.js, Express, and TypeScript backend backed by PostgreSQL + Prisma ORM, JWT auth, and Nodemailer. React + Vite + Tailwind frontend integrated with Google Gemini API, orchestrated with Docker behind Nginx reverse proxy and Cloudflare DNS.",
-    },
-    highlights: {
-      es: [
-        "En producción bajo el dominio institucional oficial www.tecnica7ldz.edu.ar.",
-        "Integración de Google Gemini API, autenticación JWT y persistencia PostgreSQL + Prisma.",
-        "Administración completa de DNS en Cloudflare, contenedores Docker y reverse proxy Nginx.",
-      ],
-      en: [
-        "Running in production on the official institutional domain www.tecnica7ldz.edu.ar.",
-        "Integrated Google Gemini API, JWT auth, and PostgreSQL + Prisma persistence.",
-        "End-to-end ownership of Cloudflare DNS, Docker deployment, and Nginx reverse proxy.",
-      ],
+    build: {
+      es: "Frontend en React con Vite y Tailwind. Backend en Express y TypeScript, con autenticación JWT, PostgreSQL con Prisma y correos con Nodemailer. El asistente usa la API de Gemini. Corre en Docker detrás de Nginx y yo administro el DNS en Cloudflare.",
+      en: "React frontend with Vite and Tailwind. Express and TypeScript backend with JWT authentication, PostgreSQL with Prisma, and email through Nodemailer. The assistant uses the Gemini API. It runs in Docker behind Nginx, and I manage the DNS in Cloudflare.",
     },
     stack: ["TypeScript", "React", "Express", "PostgreSQL", "Prisma", "Gemini API", "Docker", "Nginx", "Cloudflare"],
     repoUrl: "https://github.com/lucassebastianramos/tecnica7-manuel-sadosky-web",
     liveUrl: "https://www.tecnica7ldz.edu.ar/",
-    image: "/projects/tecnica7.png",
+    image: "/screenshots/tecnica7.png",
     imageAlt: {
-      es: "Captura real del portal institucional en producción de E.E.S.T. N°7 Manuel Sadosky",
-      en: "Production screenshot of E.E.S.T. No. 7 Manuel Sadosky official institutional web platform",
+      es: "Página de inicio del sitio de la Escuela Técnica N°7",
+      en: "Home page of the Technical School No. 7 website",
     },
-    diagramNodes: ["Cloudflare DNS", "Nginx Proxy", "React SPA", "Express + JWT", "Gemini API + PG"],
   },
   {
     id: "estetica-javo",
-    index: "03",
     title: "Estética Javo",
-    subtitle: {
-      es: "Plataforma Comercial Full-Stack, Reservas, Pagos & Cloud OCI",
-      en: "Commercial Full-Stack Platform, Booking, Payments & OCI Cloud",
-    },
+    subtitle: { es: "Sitio con reservas y pagos online", en: "Website with online booking and payments" },
     year: "2026",
     category: "production",
-    visibility: "client",
-    organization: { es: "Cliente Independiente · Adrogué, Buenos Aires", en: "Independent Client · Adrogué, Buenos Aires" },
+    organization: { es: "Cliente, Adrogué", en: "Client, Adrogué" },
     summary: {
-      es: "Diseño y desarrollo end-to-end de la plataforma web corporativa y de reservas online, integrando Mercado Pago SDK, medición Server-Side en Cloudflare y despliegue en Oracle Cloud (OCI).",
-      en: "End-to-end corporate web and online booking platform integrating Mercado Pago SDK, Cloudflare Server-Side Tracking, and Oracle Cloud (OCI) hosting.",
+      es: "Sitio de un centro de estética donde los clientes reservan turno y pagan con Mercado Pago.",
+      en: "Website for a beauty clinic where clients book appointments and pay with Mercado Pago.",
     },
     problem: {
-      es: "El centro necesitaba una plataforma rápida orientada a conversión con reservas directas, pagos integrados, telemetría confiable sin bloqueadores y costos de infraestructura optimizados.",
-      en: "The clinic needed a fast, conversion-focused platform with streamlined booking, integrated payments, reliable telemetry resilient to ad-blockers, and lean cloud hosting.",
+      es: "El centro necesitaba tomar reservas y cobrar desde la web, medir las visitas aunque hubiera bloqueadores de anuncios y gastar poco en servidores.",
+      en: "The clinic needed to take bookings and payments online, measure visits even with ad blockers, and keep hosting costs low.",
     },
-    architecture: {
-      es: "Frontend React + TypeScript optimizado para velocidad y CRO, backend Express con PostgreSQL/MySQL y Prisma ORM, integración directa con Mercado Pago SDK y APIs de LLMs. Infraestructura de medición con Cloudflare Tag Gateway (Server-Side Tracking + DNS) desplegada sobre Ubuntu Server en Oracle Cloud Infrastructure (OCI).",
-      en: "Conversion-focused React + TypeScript frontend, Express backend with PostgreSQL/MySQL and Prisma ORM, Mercado Pago SDK checkout, and LLM API integrations. Server-side telemetry via Cloudflare Tag Gateway hosted on Oracle Cloud Infrastructure (OCI) Ubuntu Server.",
+    build: {
+      es: "Frontend en React y TypeScript, backend en Express con PostgreSQL y Prisma, y cobros con el SDK de Mercado Pago. La medición pasa por Cloudflare Tag Gateway. Está alojado en Ubuntu Server sobre Oracle Cloud, que configuro y mantengo yo.",
+      en: "React and TypeScript frontend, Express backend with PostgreSQL and Prisma, and payments through the Mercado Pago SDK. Analytics go through Cloudflare Tag Gateway. It's hosted on Ubuntu Server in Oracle Cloud, which I set up and maintain.",
     },
-    highlights: {
-      es: [
-        "Integración productiva de Mercado Pago SDK y flujo de reservas online orientado a conversión.",
-        "Arquitectura de medición Server-Side con Cloudflare Tag Gateway y gestión DNS.",
-        "Aprovisionamiento, seguridad y despliegue continuo en Oracle Cloud Infrastructure (Ubuntu Server).",
-      ],
-      en: [
-        "Production integration of Mercado Pago SDK and conversion-oriented online booking.",
-        "Server-Side Tracking telemetry architecture using Cloudflare Tag Gateway & DNS.",
-        "Self-managed production hosting and maintenance on Oracle Cloud Infrastructure (Ubuntu Server).",
-      ],
-    },
-    stack: ["TypeScript", "React", "PostgreSQL", "Prisma", "Mercado Pago SDK", "Cloudflare Tag Gateway", "OCI", "Ubuntu Server"],
-    image: "/projects/estetica-javo.png",
+    stack: ["TypeScript", "React", "Express", "PostgreSQL", "Prisma", "Mercado Pago", "Cloudflare", "Oracle Cloud"],
+    image: "/screenshots/estetica-javo.png",
     imageAlt: {
-      es: "Captura real de la plataforma web corporativa y de reservas de Estética Javo",
-      en: "Screenshot of Estética Javo corporate web platform and online booking flow",
+      es: "Página de inicio de Estética Javo con el formulario de reserva",
+      en: "Estética Javo home page with its booking form",
     },
-    diagramNodes: ["Cloudflare Edge", "React Frontend", "Mercado Pago SDK", "API + LLMs", "OCI Ubuntu + SQL"],
   },
   {
     id: "bulonarg-shop",
-    index: "04",
-    title: "Bulonarg · Tienda de Bulones",
-    subtitle: {
-      es: "Catálogo Industrial, Ingesta Masiva CSV/Excel & Asistente IA — Banfield",
-      en: "Industrial Fasteners Catalog, Bulk CSV/Excel Ingestion & AI Assistant — Banfield",
-    },
+    title: "Bulonarg",
+    subtitle: { es: "Catálogo que se actualiza desde Excel", en: "Catalog that updates from Excel" },
     year: "2025 – 2026",
     category: "production",
-    visibility: "client",
-    organization: { es: "Comercio Industrial · Banfield, Buenos Aires", en: "Industrial Hardware Store · Banfield, Buenos Aires" },
+    organization: { es: "Cliente, Banfield", en: "Client, Banfield" },
     summary: {
-      es: "Plataforma web comercial y de gestión para bulonera industrial en Banfield con catálogo técnico, carga masiva desde archivos CSV/Excel, panel de ofertas/clientes y asistente de consultas con Google Gemini.",
-      en: "Commercial web and management platform for an industrial fastener store in Banfield featuring a technical catalog, bulk CSV/Excel ingestion, offers/client management, and a Google Gemini assistant.",
+      es: "Catálogo y panel de gestión para una bulonera. Los productos y precios se cargan desde las mismas planillas que ya usaba el negocio.",
+      en: "Catalog and admin panel for a fastener store. Products and prices are loaded from the same spreadsheets the business already used.",
     },
     problem: {
-      es: "Administrar miles de referencias técnicas de bulones, tuercas y tornillos con actualizaciones frecuentes de listas de precios en planillas generaba fricción operativa y demoras al asesorar clientes.",
-      en: "Managing thousands of fastener SKUs with frequent spreadsheet price-list updates created operational friction and slowed down technical customer inquiries.",
+      es: "El negocio maneja miles de bulones, tuercas y tornillos, con listas de precios en planillas que cambian seguido. Actualizarlas y asesorar a cada cliente llevaba mucho tiempo.",
+      en: "The store carries thousands of bolts, nuts and screws, with price lists in spreadsheets that change often. Updating them and advising each customer took a lot of time.",
     },
-    architecture: {
-      es: "Aplicación full-stack en React + TypeScript + Vite con backend Express, Prisma ORM, autenticación JWT/bcrypt y carga de archivos con Multer. Incluye parsers automáticos de catálogos en CSV y Excel (csv-parse / xlsx), asistente técnico potenciado por Google Generative AI (Gemini) y suite de pruebas automatizadas con Vitest.",
-      en: "Full-stack React + TypeScript + Vite application backed by Express, Prisma ORM, JWT/bcrypt auth, and Multer file uploads. Features automated CSV/Excel catalog ingestion (csv-parse / xlsx), a Google Generative AI (Gemini) technical assistant, and a Vitest automated test suite.",
+    build: {
+      es: "React y TypeScript en el frontend, Express y Prisma en el backend, con acceso por JWT para administrar ofertas y clientes. La importación lee CSV y Excel. Un asistente con Gemini responde consultas técnicas. Tiene tests con Vitest.",
+      en: "React and TypeScript on the frontend, Express and Prisma on the backend, with JWT access to manage offers and customers. The importer reads CSV and Excel. A Gemini assistant answers technical questions. It's tested with Vitest.",
     },
-    highlights: {
-      es: [
-        "Ingesta y actualización masiva de catálogos técnicos directamente desde planillas CSV y Excel.",
-        "Asistente interactivo de asesoramiento técnico integrado con Google Generative AI (Gemini).",
-        "Backend Express + Prisma + JWT con gestión de ofertas, clientes y suite de tests en Vitest.",
-      ],
-      en: [
-        "Bulk ingestion and catalog updates parsed directly from CSV and Excel price lists.",
-        "Interactive technical advisor integrated with Google Generative AI (Gemini).",
-        "Express + Prisma + JWT backend managing offers and clients, backed by Vitest tests.",
-      ],
-    },
-    stack: ["TypeScript", "React", "Express", "Prisma ORM", "Google Gemini AI", "CSV / Excel (xlsx)", "JWT", "Vitest"],
-    image: "/projects/bulonarg.png",
-    imageAlt: {
-      es: "Captura real de la plataforma web y catálogo industrial de Bulonarg en Banfield",
-      en: "Screenshot of Bulonarg industrial fasteners web platform and catalog in Banfield",
-    },
-    diagramNodes: ["CSV / Excel Lists", "Express + Prisma", "Gemini AI Advisor", "JWT Admin Panel", "React Storefront"],
+    stack: ["TypeScript", "React", "Express", "Prisma", "Gemini API", "CSV", "Excel", "Vitest"],
+    image: "/screenshots/bulonarg.png",
+    imageAlt: { es: "Página de inicio de Bulonarg", en: "Bulonarg home page" },
   },
   {
     id: "sistema-expedientes",
-    index: "05",
-    title: "Sistema de Expedientes · Ley Pierri",
-    subtitle: {
-      es: "Normalización de Excels Fragmentados a PostgreSQL — Hábitat y Tierras",
-      en: "Fragmented Excel-to-PostgreSQL Normalization — Housing & Land Secretariat",
-    },
+    title: "Expedientes de la Ley Pierri",
+    subtitle: { es: "De un Excel por empleado a una sola base", en: "From one spreadsheet per clerk to one database" },
     year: "2025",
     category: "production",
-    visibility: "client",
     organization: { es: "Municipalidad de Lomas de Zamora", en: "Municipality of Lomas de Zamora" },
     summary: {
-      es: "Sistema interno full-stack fruto de investigación de campo junto a empleados municipales (Product Owners), modelando el dominio legal de la Ley Pierri y unificando planillas Excel individuales en una base relacional normalizada.",
-      en: "Internal full-stack case-tracking platform built through field discovery with municipal staff (Product Owners), modeling Ley Pierri land-regularization rules and consolidating siloed per-employee Excel sheets into a normalized relational database.",
+      es: "Sistema interno para seguir los expedientes de regularización de viviendas de la Secretaría de Hábitat y Tierras.",
+      en: "Internal system for tracking housing title cases at the Housing and Land Secretariat.",
     },
     problem: {
-      es: "Cada empleado administrativo llevaba su propio archivo Excel con criterios y columnas distintas para expedientes bajo la Ley Pierri, generando duplicados, inconsistencias y pérdida de trazabilidad entre áreas.",
-      en: "Each municipal clerk maintained an independent Excel spreadsheet with inconsistent columns for Ley Pierri regularization cases, causing duplicates, data drift, and poor cross-team traceability.",
+      es: "Cada empleado llevaba los expedientes en su propio Excel, con columnas y criterios distintos. Había duplicados, datos que no coincidían y trámites difíciles de seguir entre áreas.",
+      en: "Each clerk tracked cases in their own spreadsheet, with different columns and criteria. There were duplicates, conflicting data, and cases that were hard to follow between departments.",
     },
-    architecture: {
-      es: "Tras un relevamiento de campo codo a codo con los Product Owners municipales y estudio de las reglas de la Ley Pierri, se diseñó un esquema relacional normalizado en PostgreSQL con Prisma ORM para migrar y consolidar las planillas fragmentadas. Frontend React + TypeScript, API Node.js y despliegue productivo sobre máquina virtual Linux (Ubuntu Server).",
-      en: "Following direct field interviews with municipal Product Owners and domain analysis of Ley Pierri workflows, designed a normalized PostgreSQL schema with Prisma ORM to unify siloed spreadsheets. Built with React, TypeScript, and Node.js, deployed internally on a virtualized Ubuntu Server (Linux) VM.",
+    build: {
+      es: "Primero relevé el circuito con los empleados y estudié las reglas de la ley. Con eso diseñé un esquema en PostgreSQL y unifiqué las planillas. El sistema usa React, Node.js y Prisma, y corre en una máquina virtual con Ubuntu Server.",
+      en: "I started by mapping the process with the staff and studying the law's requirements. From that I designed a PostgreSQL schema and merged the spreadsheets. The system uses React, Node.js and Prisma, and runs on an Ubuntu Server virtual machine.",
     },
-    highlights: {
-      es: [
-        "Investigación de campo directa con Product Owners municipales y modelado de dominio legal (Ley Pierri).",
-        "Consolidación y normalización de múltiples planillas Excel individuales en un esquema único PostgreSQL + Prisma ORM.",
-        "Despliegue interno y soporte funcional sobre entornos virtualizados Linux (Ubuntu Server).",
-      ],
-      en: [
-        "Direct field research with municipal Product Owners and legal domain modeling (Ley Pierri).",
-        "Consolidated and normalized fragmented per-employee Excel spreadsheets into a unified PostgreSQL + Prisma schema.",
-        "Internal deployment, user onboarding, and troubleshooting on virtualized Ubuntu Server (Linux) VMs.",
-      ],
-    },
-    stack: ["PostgreSQL", "Data Normalization", "Excel → SQL", "TypeScript", "React", "Node.js", "Prisma ORM", "Ubuntu Server"],
-    diagramNodes: ["Siloed Excels", "Field Discovery", "Normalized PG Schema", "Node + Prisma API", "Ubuntu VM"],
+    stack: ["PostgreSQL", "Prisma", "TypeScript", "React", "Node.js", "Ubuntu Server"],
   },
   {
     id: "churn-insight",
-    index: "06",
     title: "Churn Insight",
-    subtitle: {
-      es: "API REST de Predicción de Abandono · Oracle ONE + No Country",
-      en: "Customer Churn Prediction REST API · Oracle ONE + No Country",
-    },
+    subtitle: { es: "API que predice el abandono de clientes", en: "API that predicts customer churn" },
     year: "2025 – 2026",
-    category: "architecture",
-    visibility: "client",
-    organization: { es: "Hackathon Latam G8 · Oracle ONE", en: "Latam G8 Hackathon · Oracle ONE" },
+    category: "other",
+    organization: { es: "Hackathon Latam G8, Oracle ONE y No Country", en: "Latam G8 Hackathon, Oracle ONE and No Country" },
     summary: {
-      es: "Sistema backend en Java Spring Boot desarrollado en equipo multidisciplinario para simular, exponer y evaluar predicciones de abandono de clientes mediante APIs REST.",
-      en: "Java Spring Boot backend engineered in an interdisciplinary team to expose and evaluate customer churn predictions via clean REST APIs.",
+      es: "API REST en Java que expone un modelo de abandono de clientes. La hicimos entre seis personas durante la hackathon.",
+      en: "Java REST API that exposes a customer churn model. Six of us built it during the hackathon.",
     },
     problem: {
-      es: "Integrar un modelo predictivo de retención de clientes dentro de una arquitectura backend limpia, documentada y lista para ser consumida por equipos de producto en tiempos de hackathon.",
-      en: "Exposing a predictive churn model inside a clean, well-documented backend architecture ready for product consumption under hackathon constraints.",
+      es: "Había que integrar un modelo predictivo en un backend documentado, que otro equipo pudiera consumir, dentro del plazo de la hackathon.",
+      en: "We had to put a predictive model behind a documented backend that another team could use, within the hackathon deadline.",
     },
-    architecture: {
-      es: "Servicio REST en Java + Spring Boot estructurado bajo Clean Architecture y principios SOLID, separación clara de DTOs, validación de entrada, documentación OpenAPI/Swagger y pruebas de contrato.",
-      en: "Java + Spring Boot REST service built with Clean Architecture and SOLID principles, explicit DTO boundaries, input validation, and contract-tested endpoints.",
+    build: {
+      es: "Servicio en Spring Boot organizado con Clean Architecture, con validación de entradas y documentación OpenAPI. La capa de servicios conecta la API con la lógica de predicción.",
+      en: "Spring Boot service organized with Clean Architecture, with input validation and OpenAPI documentation. The service layer connects the API to the prediction logic.",
     },
-    highlights: {
-      es: [
-        "Backend Spring Boot diseñado con Clean Architecture, SOLID y API REST documentada.",
-        "Colaboración ágil con un equipo de 6 integrantes en la Hackathon Latam G8.",
-        "Integración entre capa de servicios Java y lógica analítica de predicción de churn.",
-      ],
-      en: [
-        "Spring Boot REST backend following Clean Architecture and SOLID design.",
-        "Agile delivery inside a 6-person cross-functional Latam G8 Hackathon team.",
-        "Bridged backend service layer with churn prediction analytics workflows.",
-      ],
-    },
-    stack: ["Java", "Spring Boot", "REST API", "Clean Architecture", "SOLID", "Data Analysis"],
-    diagramNodes: ["Client Request", "Spring Controller", "Use Case Service", "Prediction Bridge", "Structured JSON"],
+    stack: ["Java", "Spring Boot", "REST", "OpenAPI"],
   },
   {
     id: "sistema-stock-csharp",
-    index: "07",
-    title: "Sistema de Stock N-Capas",
-    subtitle: {
-      es: "Gestión de Inventario en C# .NET & Blazor Server",
-      en: "N-Layer Inventory System in C# .NET & Blazor Server",
-    },
+    title: "Sistema de stock",
+    subtitle: { es: "Inventario en C# con Blazor Server", en: "Inventory in C# with Blazor Server" },
     year: "2025",
-    category: "architecture",
-    visibility: "client",
-    organization: { es: "Ingeniería de Software · E.E.S.T. N°7", en: "Software Engineering · E.E.S.T. N°7" },
+    category: "other",
+    organization: { es: "Proyecto escolar, E.E.S.T. N°7", en: "School project, E.E.S.T. No. 7" },
     summary: {
-      es: "Plataforma de control de stock e inventario diseñada con arquitectura en N capas, inyección de dependencias nativa y SQL Server.",
-      en: "Inventory management application architected with strict N-layer separation, native Dependency Injection, and SQL Server.",
+      es: "Aplicación de control de inventario separada en capas, con SQL Server.",
+      en: "Inventory control application split into layers, with SQL Server.",
     },
     problem: {
-      es: "Evitar lógica de negocio acoplada a la interfaz de usuario garantizando mantenibilidad, testabilidad y consistencia transaccional de stock.",
-      en: "Eliminating tight UI-to-database coupling to guarantee testability, maintainability, and transactional stock accuracy.",
+      es: "El objetivo era mantener la lógica de negocio fuera de la interfaz, para poder probarla y cambiarla sin romper el resto.",
+      en: "The goal was to keep business logic out of the interface, so it could be tested and changed without breaking the rest.",
     },
-    architecture: {
-      es: "Aplicación Blazor Server sobre .NET dividida en capas de Presentación, Servicios de Dominio, Repositorios y Acceso a Datos sobre SQL Server, desacopladas mediante inyección de dependencias.",
-      en: "Blazor Server application on .NET split into Presentation, Domain Services, Repositories, and SQL Server Data Access layers wired via native DI.",
+    build: {
+      es: "Blazor Server sobre .NET, con capas de presentación, servicios, repositorios y acceso a datos conectadas por inyección de dependencias. Los movimientos de stock se guardan en transacciones.",
+      en: "Blazor Server on .NET, with presentation, service, repository and data access layers connected through dependency injection. Stock movements are saved in transactions.",
     },
-    highlights: {
-      es: [
-        "Desacoplamiento estricto por capas con Inyección de Dependencias nativa de .NET.",
-        "Operaciones transaccionales consistentes sobre SQL Server.",
-        "Interfaz reactiva en tiempo real construida con Blazor Server.",
-      ],
-      en: [
-        "Strict N-layer decoupling powered by native .NET Dependency Injection.",
-        "Consistent relational inventory transactions on SQL Server.",
-        "Reactive server-rendered UI built with Blazor Server.",
-      ],
-    },
-    stack: ["C#", ".NET", "Blazor Server", "SQL Server", "Dependency Injection", "N-Layer Architecture"],
-    diagramNodes: ["Blazor UI", "DI Container", "Domain Services", "Repositories", "SQL Server"],
+    stack: ["C#", ".NET", "Blazor Server", "SQL Server"],
   },
   {
-    id: "fiscaliza-brown-geo",
-    index: "08",
-    title: "Mapeo Territorial & GeoJSON ETL",
-    subtitle: {
-      es: "Mapas Interactivos por Localidad, Geocodificación Python & Tablero KPI",
-      en: "Interactive District Mapping, Python Geocoding ETL & KPI Dashboard",
-    },
+    id: "mapeo-territorial",
+    title: "Mapeo territorial",
+    subtitle: { es: "Mapas de barrios a partir de una ordenanza", en: "Neighborhood maps built from an ordinance" },
     year: "2025",
-    category: "architecture",
-    visibility: "client",
-    organization: {
-      es: "Civic-Tech & Geodatos · Almirante Brown",
-      en: "Civic-Tech & Geospatial · Almirante Brown",
-    },
+    category: "other",
+    organization: { es: "Datos geográficos, Almirante Brown", en: "Geographic data, Almirante Brown" },
     summary: {
-      es: "Plataforma de monitoreo territorial y seguimiento de incidencias por distrito con mapas interactivos Leaflet/OpenStreetMap, alimentada por un pipeline Python que convierte ordenanzas textuales en polígonos GeoJSON.",
-      en: "Territorial monitoring and district incident-tracking platform built with interactive Leaflet/OpenStreetMap layers, fed by a Python ETL script converting municipal text ordinances into geocoded GeoJSON polygons.",
+      es: "Panel con mapas por localidad para seguir incidencias, dibujados a partir del texto de una ordenanza municipal.",
+      en: "Dashboard with maps by district for tracking incidents, drawn from the text of a municipal ordinance.",
     },
     problem: {
-      es: "Los límites barriales y circuitos distritales solo existían en descripciones textuales de ordenanzas municipales y planillas Excel sin georreferenciación interactiva para seguimiento operativo.",
-      en: "Neighborhood boundaries and district zones existed only as raw municipal ordinance text and static spreadsheets without interactive geospatial visualization.",
+      es: "Los límites de los barrios sólo existían como texto: listas de calles en la Ordenanza 13.906. No había un mapa para trabajar.",
+      en: "Neighborhood boundaries only existed as text: lists of streets in Ordinance 13,906. There was no map to work with.",
     },
-    architecture: {
-      es: "Script ETL en Python (geopy + geojson + Nominatim / OpenStreetMap con caché local de geocodificación) que parsea intersecciones de calles de la Ordenanza Municipal N° 13.906 en polígonos GeoJSON válidos. Frontend en React + TypeScript con React-Leaflet, TanStack Table, Recharts, ingesta de planillas (xlsx) y exportación de reportes en PDF (jsPDF) con control jerárquico de roles.",
-      en: "Python ETL pipeline (geopy + geojson + Nominatim/OpenStreetMap with persistent local geocode caching) parsing Municipal Ordinance #13,906 street intersections into GeoJSON polygons. React + TypeScript dashboard featuring React-Leaflet, TanStack Table, Recharts KPIs, Excel (xlsx) parsing, and PDF reporting (jsPDF) with role-based access.",
+    build: {
+      es: "Un script en Python geocodifica las intersecciones con Nominatim, guarda los resultados en caché y arma polígonos GeoJSON. El panel, en React con Leaflet y Recharts, los muestra por localidad, importa planillas Excel, exporta reportes en PDF y tiene permisos por rol.",
+      en: "A Python script geocodes street intersections with Nominatim, caches the results and builds GeoJSON polygons. The React dashboard, with Leaflet and Recharts, shows them by district, imports Excel files, exports PDF reports and has role-based permissions.",
     },
-    highlights: {
-      es: [
-        "Pipeline Python (geopy + geojson + Nominatim + caché JSON) generando polígonos GeoJSON reales desde texto legal.",
-        "Visualización territorial interactiva con Leaflet / OpenStreetMap, capas por localidad y panel KPI en Recharts.",
-        "Ingesta y exportación de datos tabulares (xlsx / jsPDF) con control jerárquico de usuarios y reportes en tiempo real.",
-      ],
-      en: [
-        "Python ETL pipeline (geopy + geojson + Nominatim + JSON cache) generating valid GeoJSON polygons from ordinance text.",
-        "Interactive territorial maps with Leaflet / OpenStreetMap, locality overlays, and real-time Recharts KPI dashboards.",
-        "Spreadsheet ingestion (xlsx), PDF report export (jsPDF), and role-based incident tracking.",
-      ],
-    },
-    stack: ["Python", "GeoJSON", "Leaflet / OpenStreetMap", "React", "TypeScript", "Recharts", "Excel (xlsx)", "Prisma"],
-    diagramNodes: ["Ordinance Text", "Python Geopy ETL", "GeoJSON Polygons", "Leaflet Map UI", "KPIs & XLSX/PDF"],
+    stack: ["Python", "GeoJSON", "React", "TypeScript", "Leaflet", "Recharts"],
   },
   {
     id: "python-automation-agent",
-    index: "09",
-    title: "Motor de Automatización & Agente Operativo",
-    subtitle: {
-      es: "Orquestación de Flujos, Validación Dry-Run & Reportes CSV en Python",
-      en: "Async Workflow Orchestration, Dry-Run Auditing & CSV Reporting in Python",
-    },
+    title: "Automatización de carga de datos",
+    subtitle: { es: "Script en Python para tareas repetitivas", en: "Python script for repetitive tasks" },
     year: "2026",
     category: "private",
-    visibility: "private",
-    organization: {
-      es: "Herramienta Personal de Productividad · Caso Anonimizado",
-      en: "Personal Productivity Tooling · Anonymized Case Study",
-    },
+    organization: { es: "Herramienta personal", en: "Personal tool" },
     summary: {
-      es: "Agente asíncrono en Python (+1.500 líneas) diseñado para automatizar flujos operativos repetitivos sobre plataformas web/CRM, normalizar datos de contacto y generar reportes auditables en CSV/Excel.",
-      en: "Async Python automation agent (1,500+ LOC) built to streamline repetitive web/CRM operational workflows, normalize contact records, and emit auditable CSV/Excel reports.",
+      es: "Automatiza tareas repetitivas en sistemas web y CRM, normaliza datos de contacto y deja un reporte de cada ejecución.",
+      en: "Automates repetitive work in web and CRM systems, cleans up contact data and leaves a report of every run.",
     },
     problem: {
-      es: "Los procesos administrativos manuales basados en copias repetitivas entre sistemas web y planillas generan alto consumo de tiempo, inconsistencias de formato y escasa trazabilidad de ejecución.",
-      en: "Manual administrative routines spanning web portals and spreadsheets are time-intensive, error-prone, and lack reliable execution audit trails.",
+      es: "Copiar datos a mano entre sistemas y planillas lleva tiempo, genera errores de formato y no deja registro de qué se hizo.",
+      en: "Copying data by hand between systems and spreadsheets takes time, causes formatting errors and leaves no record of what was done.",
     },
-    architecture: {
-      es: "Motor CLI construido en Python con asyncio, Playwright Async API y argparse. Incorpora modo dry-run (solo listado sin efectos secundarios) para validación previa, ejecución unitaria por entidad para pruebas controladas, reglas de normalización y validación telefónica, manejo de timeouts y generación automática de logs detallados y reportes CSV estructurados.",
-      en: "CLI automation engine written in Python with asyncio, Playwright Async API, and argparse. Features a side-effect-free dry-run auditing mode, targeted single-record test runs, contact/phone normalization validators, resilient timeout handling, structured logs, and automated CSV report exports.",
+    build: {
+      es: "Programa de línea de comandos con asyncio y Playwright. Tiene un modo de prueba que lista los cambios sin aplicarlos y otro que procesa un solo registro. Valida teléfonos y contactos, y guarda logs y reportes en CSV.",
+      en: "Command-line program using asyncio and Playwright. It has a dry-run mode that lists changes without applying them, and another that processes a single record. It validates phone numbers and contacts, and saves logs and CSV reports.",
     },
-    highlights: {
-      es: [
-        "Arquitectura asíncrona en Python (asyncio + Playwright) con modos dry-run y ejecución unitaria.",
-        "Normalización y validación automatizada de datos heterogéneos previa a la exportación.",
-        "Trazabilidad completa mediante logs estructurados por ejecución y salidas tabulares CSV/Excel.",
-      ],
-      en: [
-        "Async Python architecture (asyncio + Playwright) with safe dry-run and single-entity testing modes.",
-        "Automated data cleaning and phone/contact format normalization prior to output.",
-        "Full execution observability via per-run structured logs and tabular CSV/Excel reports.",
-      ],
-    },
-    stack: ["Python", "asyncio", "Playwright", "CLI / argparse", "Data Normalization", "CSV / Excel Reporting"],
-    diagramNodes: ["CLI / Dry-Run", "Async Python Core", "Data Normalizer", "Workflow Orchestrator", "CSV & Audit Logs"],
+    stack: ["Python", "asyncio", "Playwright", "CSV"],
   },
   {
     id: "san-lucas-pwa",
-    index: "10",
     title: "Fundación Pastoral San Lucas",
-    subtitle: {
-      es: "Plataforma Web & PWA Integral de Becas y Gestión",
-      en: "Full-Stack Web & PWA Scholarship Management Platform",
-    },
+    subtitle: { es: "Gestión de becas universitarias", en: "University scholarship management" },
     year: "2026",
     category: "private",
-    visibility: "private",
-    organization: { es: "Equipo Codekatzen · Proyecto Privado", en: "Team Codekatzen · Private Case Study" },
+    organization: { es: "Con el equipo Codekatzen", en: "With the Codekatzen team" },
     summary: {
-      es: "Plataforma web y móvil instalable (PWA) para centralizar postulaciones, seguimiento de becas y gestión interna de la Fundación Universitaria Pastoral San Lucas.",
-      en: "Installable Progressive Web App (PWA) centralizing scholarship applications, beneficiary tracking, and institutional management for Fundación Universitaria Pastoral San Lucas.",
+      es: "Sitio y aplicación instalable para postularse a becas, seguirlas y administrarlas.",
+      en: "Website and installable app for applying to, tracking and managing scholarships.",
     },
     problem: {
-      es: "Centralizar la gestión de becarios, documentación y comunicación institucional en una experiencia accesible tanto desde escritorio como desde dispositivos móviles sin fricción de tiendas de apps.",
-      en: "Unifying scholarship administration, documentation, and communication across desktop and mobile without app-store distribution friction.",
+      es: "La fundación necesitaba reunir postulaciones, documentación y comunicación en un solo lugar, cómodo de usar desde el celular.",
+      en: "The foundation needed applications, documents and communication in one place that was easy to use from a phone.",
     },
-    architecture: {
-      es: "Arquitectura full-stack tipada en TypeScript diseñada con capacidades PWA (instalable, rendimiento móvil optimizado) y flujos diferenciados por rol entre postulantes, becarios y coordinación.",
-      en: "End-to-end TypeScript architecture engineered as an installable PWA with role-separated workflows for applicants, scholars, and foundation coordinators.",
+    build: {
+      es: "Aplicación en TypeScript que se instala como PWA, con recorridos distintos para postulantes, becarios y coordinación.",
+      en: "TypeScript application that installs as a PWA, with separate flows for applicants, scholarship holders and coordinators.",
     },
-    highlights: {
-      es: [
-        "Experiencia híbrida Web + PWA instalable enfocada en accesibilidad móvil.",
-        "Flujos integrales de postulación, seguimiento y administración de becas.",
-        "Desarrollo colaborativo en TypeScript junto al equipo Codekatzen.",
-      ],
-      en: [
-        "Unified web and installable PWA experience tailored for mobile accessibility.",
-        "End-to-end scholarship application, review, and cohort tracking workflows.",
-        "Built collaboratively in TypeScript with Team Codekatzen.",
-      ],
-    },
-    stack: ["TypeScript", "PWA", "Full-Stack Architecture", "Role-Based Workflows"],
-    image: "/projects/san-lucas.png",
+    stack: ["TypeScript", "PWA"],
+    image: "/screenshots/san-lucas.png",
     imageAlt: {
-      es: "Captura real de la plataforma web y PWA de becas de la Fundación Pastoral Universitaria San Lucas",
-      en: "Screenshot of Fundación Pastoral Universitaria San Lucas scholarships web & PWA platform",
+      es: "Página de inicio de la Fundación Pastoral Universitaria San Lucas",
+      en: "Home page of Fundación Pastoral Universitaria San Lucas",
     },
-    diagramNodes: ["Mobile / Desktop PWA", "Auth & Roles", "Scholarship Engine", "Institutional Panel"],
   },
   {
     id: "hackathon-labitconf",
-    index: "11",
-    title: "Educación Financiera · Labitconf",
-    subtitle: {
-      es: "Plataforma Embebible para Billeteras Virtuales y Bancos",
-      en: "Embeddable Financial Literacy Engine for Wallets & Banks",
-    },
+    title: "Educación financiera para billeteras",
+    subtitle: { es: "Módulos que se integran por API", en: "Learning modules delivered through an API" },
     year: "2026",
     category: "private",
-    visibility: "private",
-    organization: { es: "Hackathon Labitconf · Equipo Codekatzen", en: "Labitconf Hackathon · Team Codekatzen" },
+    organization: { es: "Hackathon Labitconf, equipo Codekatzen", en: "Labitconf Hackathon, Codekatzen team" },
     summary: {
-      es: "Arquitectura modular de educación financiera diseñada en Python para integrarse directamente dentro de billeteras virtuales y soluciones bancarias existentes.",
-      en: "Modular financial education platform built in Python designed to embed natively inside real-world digital wallets and banking apps.",
+      es: "Prototipo de módulos de educación financiera para integrar en billeteras virtuales y bancos.",
+      en: "Prototype of financial education modules that digital wallets and banks can embed.",
     },
     problem: {
-      es: "Las apps fintech suelen tratar la educación financiera como blogs externos desconectados del momento en que el usuario toma decisiones reales de ahorro o inversión.",
-      en: "Fintech platforms often treat financial education as disconnected external articles rather than contextual experiences inside active wallet flows.",
+      es: "La educación financiera de estas apps suele estar en un blog aparte, lejos del momento en que la persona decide ahorrar o invertir.",
+      en: "Financial education in these apps usually sits in a separate blog, far from the moment people decide to save or invest.",
     },
-    architecture: {
-      es: "Backend modular en Python estructurado para ofrecer módulos de aprendizaje integrables vía API dentro del ecosistema de billeteras digitales y bancos, priorizando baja fricción de adopción.",
-      en: "Modular Python backend structured to expose API-first learning flows embeddable inside third-party digital wallets and banking apps.",
+    build: {
+      es: "Backend modular en Python que ofrece los contenidos por API, para mostrarlos dentro de la app del banco o la billetera.",
+      en: "Modular Python backend that serves the content through an API, so it can appear inside the bank's or wallet's own app.",
     },
-    highlights: {
-      es: [
-        "Diseño B2B2C pensado para integrarse en billeteras virtuales y banca digital.",
-        "Arquitectura modular en Python orientada a interoperabilidad.",
-        "Prototipado y validado en equipo durante la Hackathon Labitconf.",
-      ],
-      en: [
-        "B2B2C architecture tailored for direct embedding into digital wallets and banks.",
-        "Modular Python core designed around clean third-party interoperability.",
-        "Built and pitched under deadline during the Labitconf Hackathon.",
-      ],
-    },
-    stack: ["Python", "Modular API Design", "Fintech UX", "B2B2C Integration"],
-    diagramNodes: ["Wallet / Bank Host", "Integration API", "Python Core", "Learning Modules"],
+    stack: ["Python", "REST"],
   },
 ];
 
 export const EXPERIENCE: ExperienceItem[] = [
   {
-    id: "junior-achievement",
-    role: {
-      es: "Representante de Red de Escuelas & Gestión CRM",
-      en: "School Network Representative & CRM Operations",
-    },
-    organization: "Junior Achievement Argentina",
-    period: { es: "Feb 2026 – Actualidad", en: "Feb 2026 – Present" },
-    location: { es: "Argentina · Remoto", en: "Argentina · Remote" },
-    tag: { es: "CRM & Operaciones", en: "CRM & Operations" },
+    id: "freelance",
+    role: { es: "Desarrollador web full-stack", en: "Full-stack web developer" },
+    organization: "Freelance",
+    period: { es: "2024 – Actualidad", en: "2024 – Present" },
+    location: { es: "Buenos Aires, híbrido", en: "Buenos Aires, hybrid" },
     bullets: {
       es: [
-        "Gestión de registros, seguimiento de estados y reportes operativos estructurados en Salesforce CRM para garantizar calidad e integridad de datos en campañas educativas.",
-        "Vinculación directa, soporte y comunicación institucional con directivos, docentes y referentes escolares para expandir la participación en programas formativos.",
-        "Documentación de circuitos operativos y propuestas de mejora para agilizar el seguimiento y la trazabilidad administrativa.",
+        "Desarrollé el sitio de Estética Javo, con reservas online y cobros por Mercado Pago.",
+        "Desarrollé el catálogo de Bulonarg, que actualiza productos y precios desde planillas CSV y Excel.",
+        "Configuro y mantengo servidores Ubuntu en Oracle Cloud y el DNS en Cloudflare.",
       ],
       en: [
-        "Managed structured records, status tracking, and operational reporting inside Salesforce CRM to ensure data quality across educational campaigns.",
-        "Led direct institutional coordination and support with school principals, educators, and program coordinators across partner schools.",
-        "Documented administrative workflows and contributed process improvements to streamline operational tracking.",
+        "Built the Estética Javo website, with online booking and Mercado Pago payments.",
+        "Built the Bulonarg catalog, which updates products and prices from CSV and Excel files.",
+        "Set up and maintain Ubuntu servers in Oracle Cloud and DNS in Cloudflare.",
       ],
     },
-    stack: ["Salesforce CRM", "Data Hygiene", "Operational Reporting", "Stakeholder Coordination"],
   },
   {
-    id: "freelance-cloud",
-    role: {
-      es: "Full-Stack Web Developer & Consultor Cloud",
-      en: "Full-Stack Web Developer & Cloud Consultant",
-    },
-    organization: "Freelance · Estética Javo & Bulonarg",
-    period: { es: "2024 – Actualidad", en: "2024 – Present" },
-    location: { es: "Buenos Aires · Híbrido", en: "Buenos Aires · Hybrid" },
-    tag: { es: "Producto & OCI Cloud", en: "Product & OCI Cloud" },
+    id: "junior-achievement",
+    role: { es: "Representante de red de escuelas", en: "School network representative" },
+    organization: "Junior Achievement Argentina",
+    period: { es: "Feb 2026 – Actualidad", en: "Feb 2026 – Present" },
+    location: { es: "Argentina, remoto", en: "Argentina, remote" },
     bullets: {
       es: [
-        "Diseño y desarrollo desde cero de plataformas web dinámicas con TypeScript, React, PostgreSQL/MySQL y Prisma ORM orientadas a conversión y operación comercial.",
-        "Integración de Mercado Pago SDK, APIs de LLMs para procesamiento dinámico y arquitectura de medición Server-Side (Cloudflare Tag Gateway & DNS).",
-        "Aprovisionamiento, seguridad y mantenimiento de servidores productivos sobre Oracle Cloud Infrastructure (OCI) corriendo Ubuntu Server.",
+        "Llevo en Salesforce los registros, estados y reportes de las campañas educativas.",
+        "Soy el contacto de directivos y docentes para que sus escuelas participen en los programas.",
       ],
       en: [
-        "Architected and delivered full-stack web platforms from scratch using TypeScript, React, PostgreSQL/MySQL, and Prisma ORM focused on speed and conversion.",
-        "Integrated Mercado Pago SDK, generative LLM APIs, and Server-Side Tracking infrastructure via Cloudflare Tag Gateway & DNS.",
-        "Provisioned, secured, and maintained production deployments on Oracle Cloud Infrastructure (OCI) running Ubuntu Server.",
+        "Keep records, statuses and reports for education campaigns in Salesforce.",
+        "Act as the contact for principals and teachers so their schools can join the programs.",
       ],
     },
-    stack: ["TypeScript", "React", "PostgreSQL", "Mercado Pago SDK", "Cloudflare", "OCI", "Ubuntu Server"],
   },
   {
     id: "uade-becas",
-    role: {
-      es: "Colaborador Institucional — Programa de Becas",
-      en: "Institutional Collaborator — Scholarship Program",
-    },
-    organization: "UADE · Universidad Argentina de la Empresa",
+    role: { es: "Colaborador, programa de becas", en: "Scholarship program collaborator" },
+    organization: "UADE",
     period: { es: "Mar 2026 – Actualidad", en: "Mar 2026 – Present" },
-    location: { es: "CABA · Presencial", en: "Buenos Aires · On-site" },
-    tag: { es: "Universidad", en: "University" },
+    location: { es: "CABA, presencial", en: "Buenos Aires, on-site" },
     bullets: {
-      es: [
-        "Soporte operativo en el área de ingresos, coordinación interdepartamental y visitas guiadas a futuros estudiantes universitarios.",
-        "Representación institucional en jornadas académicas, actos de colación e iniciativas comunitarias de la universidad.",
-      ],
-      en: [
-        "Operational support in admissions, cross-departmental coordination, and guided campus tours for prospective engineering students.",
-        "Institutional representation at academic open days, graduation ceremonies, and university outreach initiatives.",
-      ],
+      es: ["Colaboro con el área de ingresos, hago visitas guiadas para futuros estudiantes y participo en jornadas y colaciones."],
+      en: ["Support the admissions office, give campus tours to prospective students, and help at open days and graduations."],
     },
-    stack: ["Operations", "Public Speaking", "Stakeholder Coordination"],
   },
   {
     id: "municipalidad-lomas",
-    role: {
-      es: "Pasante en Sistemas",
-      en: "Software Systems Intern",
-    },
+    role: { es: "Pasante en sistemas", en: "Systems intern" },
     organization: "Municipalidad de Lomas de Zamora",
     period: { es: "Sep 2025 – Dic 2025", en: "Sep 2025 – Dec 2025" },
-    location: { es: "Lomas de Zamora · Presencial", en: "Lomas de Zamora · On-site" },
-    tag: { es: "Sector Público", en: "Public Sector" },
+    location: { es: "Lomas de Zamora, presencial", en: "Lomas de Zamora, on-site" },
     bullets: {
       es: [
-        "Investigación de campo codo a codo con empleados municipales (Product Owners) para modelar el circuito legal de expedientes de la Ley Pierri (Secretaría de Hábitat y Tierras).",
-        "Consolidación y normalización de múltiples planillas Excel individuales en una base relacional PostgreSQL + Prisma ORM con backend Node.js/TypeScript y frontend React desplegado en VM Ubuntu Server.",
+        "Relevé con el personal de Hábitat y Tierras cómo se tramitaban los expedientes de la Ley Pierri.",
+        "Unifiqué en PostgreSQL las planillas de Excel que llevaba cada empleado y desarrollé el sistema interno con React, Node.js y Prisma.",
       ],
       en: [
-        "Conducted field discovery alongside municipal staff (Product Owners) to model Ley Pierri land-regularization workflows for the Housing & Land Secretariat.",
-        "Consolidated and normalized fragmented per-employee Excel spreadsheets into a unified PostgreSQL + Prisma ORM database with Node.js, TypeScript, and React deployed on Ubuntu Server VMs.",
+        "Worked with Housing and Land staff to map how title cases under the Pierri Law were processed.",
+        "Merged each clerk's Excel files into PostgreSQL and built the internal system with React, Node.js and Prisma.",
       ],
     },
-    stack: ["PostgreSQL", "Data Normalization", "Excel → SQL", "TypeScript", "React", "Node.js", "Prisma ORM", "Ubuntu VM"],
   },
   {
     id: "tecnica7-infra",
-    role: {
-      es: "Administrador de Infraestructura IT",
-      en: "IT Infrastructure Administrator",
-    },
-    organization: "E.E.S.T. N°7 \"Manuel Sadosky\"",
+    role: { es: "Administrador de infraestructura IT", en: "IT infrastructure administrator" },
+    organization: 'E.E.S.T. N°7 "Manuel Sadosky"',
     period: { es: "Oct 2023 – Dic 2025", en: "Oct 2023 – Dec 2025" },
-    location: { es: "Banfield · Presencial", en: "Banfield · On-site" },
-    tag: { es: "Infra & Linux", en: "Infra & Linux" },
+    location: { es: "Banfield, presencial", en: "Banfield, on-site" },
     bullets: {
       es: [
-        "Administración de servidores mixtos Windows Server 2025 y Linux (Ubuntu Server), bases de datos PostgreSQL y servicios internos en contenedores Docker.",
-        "Gestión del dominio institucional tecnica7ldz.edu.ar en Cloudflare (DNS, seguridad y disponibilidad) y estandarización de laboratorios informáticos.",
+        "Administré servidores Windows Server 2025 y Ubuntu Server, bases PostgreSQL y servicios internos en Docker.",
+        "Gestioné el dominio tecnica7ldz.edu.ar en Cloudflare y unifiqué la configuración de los laboratorios.",
       ],
       en: [
-        "Administered hybrid Windows Server 2025 and Linux (Ubuntu Server) environments, PostgreSQL databases, and containerized internal services in Docker.",
-        "Managed the institutional tecnica7ldz.edu.ar domain on Cloudflare (DNS, security, uptime) and standardized school computer labs.",
+        "Ran Windows Server 2025 and Ubuntu Server machines, PostgreSQL databases and internal Docker services.",
+        "Managed the tecnica7ldz.edu.ar domain in Cloudflare and standardized the computer labs.",
       ],
     },
-    stack: ["Windows Server 2025", "Ubuntu Server", "Docker", "PostgreSQL", "Cloudflare DNS"],
   },
   {
     id: "oracle-discover-data",
-    role: {
-      es: "Mentor & Participante — Discover Data Program",
-      en: "Mentor & Participant — Discover Data Program",
-    },
-    organization: "Oracle Education Foundation & Junior Achievement",
+    role: { es: "Mentor, Discover Data", en: "Mentor, Discover Data" },
+    organization: "Oracle Education Foundation, Junior Achievement",
     period: { es: "2023 – Sep 2025", en: "2023 – Sep 2025" },
-    location: { es: "Oracle Argentina · Buenos Aires", en: "Oracle Argentina · Buenos Aires" },
-    tag: { es: "Mentoría & Datos", en: "Mentorship & Data" },
+    location: { es: "Buenos Aires", en: "Buenos Aires" },
     bullets: {
-      es: [
-        "Acompañamiento técnico y pedagógico a nuevos equipos estudiantiles en análisis de datos con Oracle Analytics Cloud y presentación ejecutiva ante referentes de Oracle.",
-        "Previamente participante en las ediciones 2023 y 2024 desarrollando soluciones analíticas alineadas a los ODS de Naciones Unidas.",
-      ],
-      en: [
-        "Mentored incoming student teams on data analysis with Oracle Analytics Cloud and executive storytelling at Oracle Argentina headquarters.",
-        "Previously participated in the 2023 and 2024 cohorts building analytical proposals aligned with UN Sustainable Development Goals.",
-      ],
+      es: ["Participé en 2023 y 2024, y después acompañé a equipos nuevos en el análisis de datos con Oracle Analytics Cloud y la presentación final en Oracle."],
+      en: ["Took part in 2023 and 2024, then mentored new teams through data analysis in Oracle Analytics Cloud and their final presentation at Oracle."],
     },
-    stack: ["Oracle Analytics Cloud", "Data Analysis", "Mentorship", "Executive Pitching"],
   },
 ];
 
 export const TECH_SPECS: TechSpecRow[] = [
   {
-    domain: { es: "Backend, Automatización & APIs", en: "Backend, Automation & APIs" },
-    items: [
-      "Python (asyncio, Playwright, Pandas)",
-      "Node.js",
-      "TypeScript / JavaScript",
-      "Java (Spring Boot)",
-      "C# (.NET / Blazor)",
-      "PHP",
-      "REST APIs",
-      "Clean Architecture",
-      "SOLID",
-    ],
+    domain: { es: "Backend", en: "Backend" },
+    items: ["Node.js", "Express", "Python", "Java (Spring Boot)", "C# (.NET)", "PHP", "REST"],
   },
   {
-    domain: { es: "Frontend & Visualización", en: "Frontend & Visualization" },
-    items: ["React", "Next.js", "Tailwind CSS", "Leaflet / OpenStreetMap (GeoJSON)", "Recharts", "WebRTC", "Socket.io", "PWA"],
+    domain: { es: "Frontend", en: "Frontend" },
+    items: ["TypeScript", "React", "Next.js", "Tailwind CSS", "WebRTC", "Leaflet"],
   },
   {
-    domain: { es: "Cloud, Linux & Infra", en: "Cloud, Linux & Infra" },
-    items: [
-      "Oracle Cloud (OCI Certified)",
-      "Linux (Ubuntu / Fedora Server)",
-      "Windows Server 2025",
-      "Docker",
-      "Nginx",
-      "Cloudflare (DNS / Tunnel / Tag Gateway)",
-      "Git & GitHub",
-    ],
+    domain: { es: "Datos", en: "Data" },
+    items: ["PostgreSQL", "MySQL", "SQL Server", "Prisma", "Pandas", "Scikit-learn", "Oracle Analytics Cloud"],
   },
   {
-    domain: { es: "Datos, SQL & IA Aplicada", en: "Data, SQL & Applied AI" },
-    items: [
-      "SQL (PostgreSQL, MySQL, SQL Server)",
-      "Normalización & Migración de Datos",
-      "Prisma ORM",
-      "Pandas & Scikit-learn",
-      "Excel / CSV Reporting",
-      "Oracle Analytics Cloud",
-      "Prompt Engineering (IBM)",
-      "Google Gemini API",
-      "Spring AI",
-      "Salesforce CRM",
-    ],
+    domain: { es: "Infraestructura", en: "Infrastructure" },
+    items: ["Oracle Cloud", "Ubuntu Server", "Fedora Server", "Windows Server", "Docker", "Nginx", "Cloudflare", "Git"],
+  },
+  {
+    domain: { es: "IA y CRM", en: "AI and CRM" },
+    items: ["Gemini API", "Spring AI", "Salesforce"],
   },
 ];
 
+export const SPOKEN_LANGUAGES: LocalizedText = {
+  es: "Español nativo, inglés B2, alemán básico",
+  en: "Native Spanish, English B2, basic German",
+};
+
 export const EDUCATION: EducationItem[] = [
   {
-    degree: { es: "Ingeniería Informática", en: "B.S. in Computer / Software Engineering" },
+    degree: { es: "Ingeniería Informática", en: "Computer Engineering" },
     institution: "Universidad Argentina de la Empresa (UADE)",
-    period: { es: "2026 – 2030 (1er año completado)", en: "2026 – 2030 (1st year completed)" },
-    note: {
-      es: "Alumno regular ingresando a 2° año (graduación est. Nov 2030). Foco en arquitectura de software, bases de datos, sistemas distribuidos, cloud e IA aplicada.",
-      en: "Regular student entering 2nd year (est. graduation Nov 2030). Focus on software architecture, databases, distributed systems, cloud, and applied AI.",
-    },
+    period: { es: "2026 – 2030", en: "2026 – 2030" },
+    note: { es: "Primer año completo.", en: "First year completed." },
   },
   {
-    degree: { es: "Técnico en Programación", en: "Technical Degree in Programming" },
-    institution: "E.E.S.T. N°7 \"Manuel Sadosky\" (Banfield)",
-    period: { es: "2019 – 2025 (Graduado)", en: "2019 – 2025 (Graduated)" },
-    note: {
-      es: "Secundario técnico orientado a ingeniería de software, bases de datos, redes y proyectos reales.",
-      en: "Technical secondary degree focused on software engineering, databases, networking, and real-world systems.",
-    },
+    degree: { es: "Técnico en Programación", en: "Programming Technician" },
+    institution: 'E.E.S.T. N°7 "Manuel Sadosky", Banfield',
+    period: { es: "2019 – 2025", en: "2019 – 2025" },
   },
   {
-    degree: { es: "Profesorado de Instrumento (Piano & Canto)", en: "Classical Music Pedagogy (Piano & Voice)" },
-    institution: "Conservatorio de Música Clásica Julián Aguirre",
+    degree: { es: "Profesorado de Instrumento, piano y canto", en: "Music teaching degree, piano and voice" },
+    institution: "Conservatorio Julián Aguirre",
     period: { es: "2022 – En curso", en: "2022 – Present" },
-    note: {
-      es: "Teoría musical, interpretación y pedagogía — disciplina artística aplicada a la comunicación y la ingeniería.",
-      en: "Music theory, composition, and live performance — structural discipline carried into engineering.",
-    },
   },
 ];
 
@@ -938,7 +576,6 @@ export const CREDENTIALS: CredentialItem[] = [
     },
     issuer: "Oracle",
     year: "Nov 2025 – Nov 2027",
-    highlight: true,
     verifyUrl:
       "https://catalog-education.oracle.com/pls/certview/sharebadge?id=96288B6800B5BAD470C7DCE1E5613234165F6D954D85795A6D75420C7971364C",
   },
@@ -949,14 +586,13 @@ export const CREDENTIALS: CredentialItem[] = [
     },
     issuer: "Santander Open Academy",
     year: "2025",
-    highlight: true,
   },
   {
     title: {
-      es: "Programa Oracle Next Education (ONE) — Tech Advanced & Back End G8",
-      en: "Oracle Next Education (ONE) — Tech Advanced & Back End G8",
+      es: "Oracle Next Education (ONE): Tech Advanced y Back End, G8",
+      en: "Oracle Next Education (ONE): Tech Advanced and Back End, G8",
     },
-    issuer: "Oracle & Alura Latam",
+    issuer: "Oracle, Alura Latam",
     year: "2025 – 2026",
   },
   {
@@ -965,23 +601,23 @@ export const CREDENTIALS: CredentialItem[] = [
       en: "Mastering the Art of Prompting",
     },
     issuer: "IBM",
-    year: "Jun 2026",
+    year: "2026",
     verifyUrl:
       "https://skills.yourlearning.ibm.com/certificate/share/a8101d1ce6ewogICJvYmplY3RUeXBlIiA6ICJBQ1RJVklUWSIsCiAgImxlYXJuZXJDTlVNIiA6ICI4MTA4NTIwUkVHIiwKICAib2JqZWN0SWQiIDogIkFMTS1DT1VSU0VfNDA1ODg1OCIKfQa3adc0d001-10",
   },
   {
     title: {
-      es: "Latam G8 Hackathon Certificate",
-      en: "Latam G8 Hackathon Certificate",
+      es: "Hackathon Latam G8",
+      en: "Latam G8 Hackathon",
     },
     issuer: "United Latino Students Association / No Country",
-    year: "Ene 2026",
+    year: "2026",
     verifyUrl: "https://credsverse.com/credentials/ad4db32c-1ad1-4587-b3ce-032571129320",
   },
   {
     title: {
-      es: "Discover Data: ODS Data Analysis (Ediciones 2023 & 2024)",
-      en: "Discover Data: SDG Data Analysis (2023 & 2024 Editions)",
+      es: "Discover Data: análisis de datos sobre los ODS",
+      en: "Discover Data: SDG data analysis",
     },
     issuer: "Oracle Education Foundation",
     year: "2023 – 2024",

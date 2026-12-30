@@ -2,7 +2,6 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Play, Square, Volume2, VolumeX } from "lucide-react";
-import { LiquidGlassSurface } from "@/components/liquid-glass/LiquidGlassSurface";
 import { useApp } from "@/components/providers/AppProviders";
 import {
   CLASSICAL_ARPEGGIO,
@@ -17,9 +16,7 @@ const WHITE_KEYS = OCTAVE_KEYS.filter((k) => !k.isSharp);
 const SHARP_KEYS = OCTAVE_KEYS.filter((k) => k.isSharp);
 
 /**
- * Interactive 1-octave Liquid Glass felt-piano instrument (C4–C5).
- * Tribute to Lucas's classical piano & voice studies at Conservatorio Julián Aguirre.
- * Supports pointer click, glissando drag, touch, keyboard shortcuts (A-K / W-U),
+ * One-octave piano (C4–C5). Supports pointer click, glissando drag, touch, keyboard shortcuts (A-K / W-U),
  * and a one-click classical arpeggio preview.
  */
 export function LiquidPiano() {
@@ -32,7 +29,6 @@ export function LiquidPiano() {
 
   const demoTimersRef = useRef<number[]>([]);
   const releaseTimersRef = useRef<Map<string, number>>(new Map());
-  const containerRef = useRef<HTMLDivElement | null>(null);
   const [keyboardArmed, setKeyboardArmed] = useState(false);
 
   const triggerNote = useCallback(
@@ -141,55 +137,28 @@ export function LiquidPiano() {
 
   return (
     <div
-      ref={containerRef}
-      tabIndex={0}
       onMouseEnter={() => setKeyboardArmed(true)}
       onMouseLeave={() => setKeyboardArmed(false)}
       onFocus={() => setKeyboardArmed(true)}
       onBlur={() => setKeyboardArmed(false)}
-      className="outline-none"
+      className="rounded-3xl border border-hairline bg-surface p-4 sm:p-5"
     >
-      <LiquidGlassSurface variant="regular" radius={24} bezelWidth={16}>
-        <div className="p-4 sm:p-5">
-          {/* Instrument Telemetry Header */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-3.5">
-            <div className="flex items-center gap-2.5">
-              <span
-                className={`h-2 w-2 rounded-full transition-colors duration-150 ${
-                  activeNotes.size > 0 ? "bg-accent" : "bg-ink-tertiary/45"
-                }`}
-              />
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-tertiary">
-                  {locale === "es"
-                    ? "PIANO SINTETIZADOR · CONSERVATORIO JULIÁN AGUIRRE"
-                    : "FELT PIANO SYNTH · CONSERVATORIO JULIÁN AGUIRRE"}
-                </p>
-                <p className="mt-0.5 font-mono text-xs text-ink">
-                  {lastPlayed ? (
-                    <>
-                      <span className="font-semibold text-accent">{lastPlayed.note}</span>
-                      <span className="text-ink-tertiary">
-                        {" "}
-                        · {lastPlayed.freq.toFixed(2)} Hz
-                      </span>
-                    </>
-                  ) : (
-                    <span className="text-ink-secondary">
-                      {locale === "es"
-                        ? "Tocá las teclas o usá tu teclado (A–K)"
-                        : "Play the keys or use keyboard (A–K)"}
-                    </span>
-                  )}
-                </p>
-              </div>
-            </div>
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-[15px] text-ink-secondary">
+              {lastPlayed ? (
+                <span className="font-semibold text-ink">{lastPlayed.note}</span>
+              ) : locale === "es" ? (
+                "Tocá una tecla"
+              ) : (
+                "Play a key"
+              )}
+            </p>
 
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={handleToggleDemo}
-                className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border border-hairline bg-surface/85 px-3 font-mono text-[11px] font-medium text-ink transition-colors hover:border-ink-tertiary"
+                className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-hairline bg-surface/85 px-3 text-sm font-medium text-ink transition-colors hover:border-ink-tertiary"
               >
                 {isPlayingDemo ? (
                   <>
@@ -207,9 +176,9 @@ export function LiquidPiano() {
               <button
                 type="button"
                 onClick={() => setMuted((prev) => !prev)}
-                aria-label={muted ? "Unmute piano" : "Mute piano"}
-                title={muted ? "Unmute" : "Mute"}
-                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-hairline bg-surface/85 text-ink-secondary transition-colors hover:border-ink-tertiary hover:text-ink"
+                aria-label={locale === "es" ? "Silenciar" : "Mute"}
+                aria-pressed={muted}
+                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-hairline bg-surface/85 text-ink-secondary transition-colors hover:border-ink-tertiary hover:text-ink"
               >
                 {muted ? (
                   <VolumeX className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -238,8 +207,13 @@ export function LiquidPiano() {
                   <button
                     key={key.note}
                     type="button"
-                    aria-label={`Piano key ${key.note}`}
-                    onPointerDown={() => {
+                    aria-label={key.note}
+                    onClick={(e) => {
+                      // detail 0 = keyboard or assistive tech; pointer input already played
+                      if (e.detail === 0) triggerNote(key, 320);
+                    }}
+                    onPointerDown={(e) => {
+                      e.currentTarget.releasePointerCapture(e.pointerId);
                       setIsPointerDown(true);
                       triggerNote(key, 320);
                     }}
@@ -259,13 +233,13 @@ export function LiquidPiano() {
                       }`}
                     />
                     <span
-                      className={`font-mono text-[10px] font-medium ${
+                      className={`text-xs font-medium ${
                         isPressed ? "text-accent" : "text-ink-secondary"
                       }`}
                     >
                       {key.label}
                     </span>
-                    <span className="mt-0.5 hidden font-mono text-[9px] uppercase text-ink-tertiary sm:inline">
+                    <span className="mt-0.5 hidden text-[11px] uppercase text-ink-tertiary sm:inline">
                       {key.shortcut}
                     </span>
                   </button>
@@ -283,9 +257,14 @@ export function LiquidPiano() {
                   <button
                     key={key.note}
                     type="button"
-                    aria-label={`Piano key ${key.note}`}
+                    aria-label={key.note}
+                    onClick={(e) => {
+                      // detail 0 = keyboard or assistive tech; pointer input already played
+                      if (e.detail === 0) triggerNote(key, 320);
+                    }}
                     onPointerDown={(e) => {
                       e.stopPropagation();
+                      e.currentTarget.releasePointerCapture(e.pointerId);
                       setIsPointerDown(true);
                       triggerNote(key, 320);
                     }}
@@ -299,7 +278,7 @@ export function LiquidPiano() {
                         : "border-black/70 bg-[#17191d] text-white/60 shadow-[0_6px_12px_-3px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.2)] hover:bg-[#23262d] dark:border-white/15 dark:bg-[#090a0c] dark:hover:bg-[#13161b]"
                     }`}
                   >
-                    <span className="hidden font-mono text-[8.5px] uppercase sm:inline">
+                    <span className="hidden text-[11px] uppercase sm:inline">
                       {key.shortcut}
                     </span>
                   </button>
@@ -307,14 +286,6 @@ export function LiquidPiano() {
               })}
             </div>
           </div>
-
-          {/* Subtle instrument colophon */}
-          <div className="mt-3 flex items-center justify-between font-mono text-[10px] text-ink-tertiary">
-            <span>WEB AUDIO API · POLYPHONIC SYNTH</span>
-            <span>C4 – C5 · 440 Hz</span>
-          </div>
-        </div>
-      </LiquidGlassSurface>
     </div>
   );
 }

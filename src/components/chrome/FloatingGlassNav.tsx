@@ -5,89 +5,81 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import {
   Briefcase,
-  Command,
-  FileText,
   FolderGit2,
   Layers,
   Mail,
   Moon,
+  Search,
   Sun,
 } from "lucide-react";
 import { LiquidGlassSurface } from "@/components/liquid-glass/LiquidGlassSurface";
 import { useApp } from "@/components/providers/AppProviders";
-import { PROFILE, UI_COPY, t } from "@/data/portfolio";
+import { UI_COPY, t } from "@/data/portfolio";
 
 const NAV_SECTIONS = [
   { id: "work", key: "work" as const, icon: FolderGit2 },
   { id: "experience", key: "experience" as const, icon: Briefcase },
   { id: "specs", key: "specs" as const, icon: Layers },
-  { id: "perspective", key: "perspective" as const, icon: null },
+  { id: "music", key: "music" as const, icon: null },
   { id: "contact", key: "contact" as const, icon: Mail },
 ];
 
 export function FloatingGlassNav() {
   const { theme, toggleTheme, locale, setLocale, setCommandOpen } = useApp();
-  const [activeSection, setActiveSection] = useState<string>("work");
-  const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState<string | null>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 28);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-
-    const sectionEls = NAV_SECTIONS.map((s) => document.getElementById(s.id)).filter(
-      (el): el is HTMLElement => Boolean(el)
-    );
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveSection(visible[0].target.id);
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      let current: string | null = null;
+      for (const { id } of NAV_SECTIONS) {
+        const el = document.getElementById(id);
+        if (el && (atBottom || el.getBoundingClientRect().top <= window.innerHeight * 0.4)) {
+          current = id;
         }
-      },
-      { rootMargin: "-25% 0px -55% 0px", threshold: [0.1, 0.3, 0.6] }
-    );
-
-    sectionEls.forEach((el) => observer.observe(el));
-
+      }
+      setActiveSection(current);
+    };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      observer.disconnect();
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
     };
   }, []);
 
   return (
     <>
-      {/* Desktop & Top Mobile Floating Apple Liquid Glass Navigation Capsule */}
+      {/* Top navigation */}
       <div className="no-print pointer-events-none fixed inset-x-0 top-4 z-40 flex justify-center px-4">
         <LiquidGlassSurface
           as="nav"
-          aria-label="Primary navigation"
+          aria-label={locale === "es" ? "Principal" : "Primary"}
           variant="dock"
           radius={999}
           bezelWidth={15}
-          refractionStrength={scrolled ? 1.05 : 0.85}
           className="pointer-events-auto w-full max-w-[920px]"
         >
           <div className="flex h-13 items-center justify-between gap-2 px-2.5 sm:px-3.5">
-            {/* Brand monogram */}
+            {/* Name */}
             <a
               href="#top"
               className="group flex items-center gap-2.5 rounded-full px-2.5 py-1.5 transition-colors hover:bg-black/5 dark:hover:bg-white/8"
             >
-              <span className="font-mono text-xs font-semibold tracking-[0.14em] text-ink">
-                {PROFILE.shortName}
-              </span>
-              <span className="hidden h-3.5 w-px bg-hairline sm:inline-block" />
-              <span className="hidden text-xs font-medium text-ink-secondary lg:inline-block">
-                Lucas S. Ramos
+              <span className="whitespace-nowrap text-sm font-semibold tracking-[-0.01em] text-ink">
+                Lucas Ramos
               </span>
             </a>
 
-            {/* Center section links with spring-sliding active pill */}
+            {/* Section links */}
             <div className="hidden items-center gap-0.5 md:flex">
               {NAV_SECTIONS.map((item) => {
                 const isActive = activeSection === item.id;
@@ -95,9 +87,9 @@ export function FloatingGlassNav() {
                   <a
                     key={item.id}
                     href={`#${item.id}`}
-                    onClick={() => setActiveSection(item.id)}
-                    className={`relative rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors ${
-                      isActive ? "text-ink" : "text-ink-secondary hover:text-ink"
+                    aria-current={isActive ? "location" : undefined}
+                    className={`relative rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
+                      isActive ? "text-ink" : "text-ink/85 hover:text-ink"
                     }`}
                   >
                     {isActive && (
@@ -117,12 +109,12 @@ export function FloatingGlassNav() {
               })}
             </div>
 
-            {/* Right tactile controls */}
+            {/* Controls */}
             <div className="flex items-center gap-1.5">
-              {/* Bilingual ES / EN Segmented Switcher */}
+              {/* Language */}
               <div
                 role="group"
-                aria-label="Language switcher"
+                aria-label={locale === "es" ? "Idioma" : "Language"}
                 className="relative flex items-center rounded-full border border-hairline bg-black/[0.03] p-0.5 dark:bg-white/[0.05]"
               >
                 {(["es", "en"] as const).map((code) => {
@@ -131,9 +123,10 @@ export function FloatingGlassNav() {
                     <button
                       key={code}
                       type="button"
+                      aria-pressed={active}
                       onClick={() => setLocale(code)}
-                      className={`relative cursor-pointer rounded-full px-2 py-1 font-mono text-[11px] font-medium uppercase transition-colors ${
-                        active ? "text-ink" : "text-ink-tertiary hover:text-ink"
+                      className={`relative cursor-pointer rounded-full px-2 py-1 text-xs font-medium uppercase transition-colors ${
+                        active ? "text-ink" : "text-ink/75 hover:text-ink"
                       }`}
                     >
                       {active && (
@@ -153,7 +146,7 @@ export function FloatingGlassNav() {
                 })}
               </div>
 
-              {/* Light / Dark Appearance Switch */}
+              {/* Appearance */}
               <button
                 type="button"
                 onClick={toggleTheme}
@@ -168,23 +161,20 @@ export function FloatingGlassNav() {
                 )}
               </button>
 
-              {/* Spotlight Command Palette trigger */}
               <button
                 type="button"
                 onClick={() => setCommandOpen(true)}
-                aria-label="Open command palette"
-                className="hidden h-8 cursor-pointer items-center gap-1 rounded-full border border-hairline px-2.5 font-mono text-[11px] text-ink-secondary transition-colors hover:border-ink-tertiary hover:text-ink sm:flex"
+                aria-label={t(UI_COPY.command.label, locale)}
+                className="hidden h-8 w-8 cursor-pointer items-center justify-center rounded-full text-ink/85 transition-colors hover:bg-black/6 hover:text-ink sm:flex dark:hover:bg-white/12"
               >
-                <Command className="h-3 w-3" strokeWidth={1.8} />
-                <span>K</span>
+                <Search className="h-4 w-4" strokeWidth={1.75} />
               </button>
 
-              {/* Direct link to 1-Page ATS CV */}
+              {/* Direct link to CV */}
               <Link
                 href="/cv"
-                className="flex h-8 items-center gap-1.5 rounded-full bg-ink px-3 text-xs font-medium text-canvas transition-opacity hover:opacity-88"
+                className="flex h-8 items-center rounded-full bg-ink px-3.5 text-sm font-medium text-canvas transition-opacity hover:opacity-88"
               >
-                <FileText className="h-3.5 w-3.5" strokeWidth={1.75} />
                 <span>{t(UI_COPY.nav.cv, locale)}</span>
               </Link>
             </div>
@@ -192,11 +182,11 @@ export function FloatingGlassNav() {
         </LiquidGlassSurface>
       </div>
 
-      {/* Mobile Floating Bottom iOS-26 Liquid Glass Tab Dock */}
+      {/* Mobile tab bar */}
       <div className="no-print pointer-events-none fixed inset-x-0 bottom-4 z-40 flex justify-center px-4 md:hidden">
         <LiquidGlassSurface
           as="nav"
-          aria-label="Mobile quick navigation"
+          aria-label={locale === "es" ? "Secciones" : "Sections"}
           variant="dock"
           radius={999}
           bezelWidth={14}
@@ -210,9 +200,10 @@ export function FloatingGlassNav() {
                 <a
                   key={item.id}
                   href={`#${item.id}`}
-                  onClick={() => setActiveSection(item.id)}
+                  aria-label={t(UI_COPY.nav[item.key], locale)}
+                    aria-current={isActive ? "location" : undefined}
                   className={`relative flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium transition-colors ${
-                    isActive ? "text-ink" : "text-ink-secondary"
+                    isActive ? "text-ink" : "text-ink/85"
                   }`}
                 >
                   {isActive && (
@@ -226,7 +217,7 @@ export function FloatingGlassNav() {
                       }}
                     />
                   )}
-                  <Icon className="h-3.5 w-3.5" strokeWidth={1.75} />
+                  <Icon aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
                   {isActive && <span>{t(UI_COPY.nav[item.key], locale)}</span>}
                 </a>
               );
@@ -234,10 +225,10 @@ export function FloatingGlassNav() {
             <button
               type="button"
               onClick={() => setCommandOpen(true)}
-              aria-label="Spotlight"
-              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-ink-secondary hover:text-ink"
+              aria-label={t(UI_COPY.command.label, locale)}
+              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-ink/85 hover:text-ink"
             >
-              <Command className="h-3.5 w-3.5" strokeWidth={1.8} />
+              <Search className="h-4 w-4" strokeWidth={1.8} />
             </button>
           </div>
         </LiquidGlassSurface>

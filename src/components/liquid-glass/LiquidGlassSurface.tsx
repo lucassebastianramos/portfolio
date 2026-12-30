@@ -3,7 +3,7 @@
 import React, { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { generateLiquidGlassMaps } from "@/lib/liquid-glass-physics";
 
-export type LiquidGlassVariant = "regular" | "clear" | "dock" | "lens";
+export type LiquidGlassVariant = "regular" | "dock" | "lens";
 
 interface LiquidGlassSurfaceProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
@@ -31,31 +31,22 @@ function detectChromiumSvgBackdrop(): boolean {
 }
 
 function subscribeOpticalPrefs(callback: () => void) {
-  const motionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const transparencyMq = window.matchMedia("(prefers-reduced-transparency: reduce)");
-  motionMq.addEventListener("change", callback);
-  transparencyMq.addEventListener("change", callback);
-  return () => {
-    motionMq.removeEventListener("change", callback);
-    transparencyMq.removeEventListener("change", callback);
-  };
+  const mq = window.matchMedia("(prefers-reduced-transparency: reduce)");
+  mq.addEventListener("change", callback);
+  return () => mq.removeEventListener("change", callback);
 }
 
 function getReducedOpticalSnapshot(): boolean {
-  return (
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-    window.matchMedia("(prefers-reduced-transparency: reduce)").matches
-  );
+  return window.matchMedia("(prefers-reduced-transparency: reduce)").matches;
 }
 
 const VARIANT_CONFIG: Record<
   LiquidGlassVariant,
-  { blur: number; defaultScale: number; bezel: number; saturate: number }
+  { blur: number; defaultScale: number; bezel: number; saturate: number; dispersion: number }
 > = {
-  regular: { blur: 8.5, defaultScale: 14, bezel: 16, saturate: 185 },
-  clear: { blur: 2.2, defaultScale: 18, bezel: 18, saturate: 175 },
-  dock: { blur: 7.5, defaultScale: 16, bezel: 15, saturate: 195 },
-  lens: { blur: 0.45, defaultScale: 26, bezel: 24, saturate: 165 },
+  regular: { blur: 8.5, defaultScale: 14, bezel: 16, saturate: 185, dispersion: 0.05 },
+  dock: { blur: 7.5, defaultScale: 16, bezel: 15, saturate: 195, dispersion: 0.05 },
+  lens: { blur: 0.3, defaultScale: 26, bezel: 24, saturate: 110, dispersion: 0.03 },
 };
 
 /**
@@ -220,7 +211,7 @@ export function LiquidGlassSurface({
                   <feDisplacementMap
                     in="softened"
                     in2="dispMap"
-                    scale={activeScale * 1.07}
+                    scale={activeScale * (1 + cfg.dispersion)}
                     xChannelSelector="R"
                     yChannelSelector="G"
                     result="dispR"
@@ -250,7 +241,7 @@ export function LiquidGlassSurface({
                   <feDisplacementMap
                     in="softened"
                     in2="dispMap"
-                    scale={activeScale * 0.93}
+                    scale={activeScale * (1 - cfg.dispersion)}
                     xChannelSelector="R"
                     yChannelSelector="G"
                     result="dispB"

@@ -42,3 +42,6 @@ next-env.d.ts
 
 # Tailored private application CVs (keep out of public repo/deploy)
 /cv-postulaciones/
+
+# resumes with a phone number
+/private/

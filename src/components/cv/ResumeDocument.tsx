@@ -42,7 +42,6 @@ export function ResumeDocument() {
   const data = RESUME[locale];
   const contact = [
     { label: PROFILE.email, href: `mailto:${PROFILE.email}` },
-    { label: PROFILE.phone, href: `tel:${PROFILE.phone.replace(/[^+\d]/g, "")}` },
     { label: PROFILE.portfolioLabel, href: PROFILE.portfolioUrl },
     { label: PROFILE.linkedinLabel, href: PROFILE.linkedinUrl },
     { label: PROFILE.githubLabel, href: PROFILE.githubUrl },

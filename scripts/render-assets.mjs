@@ -1,12 +1,16 @@
 // Regenerates the resume PDFs and the social/app images from the running site.
 // Usage: npm run build && npm run start, then: node scripts/render-assets.mjs [baseUrl]
+// With CV_PHONE set, it only writes resumes that include that number, to private/ (gitignored).
 // Requires Playwright with Chromium (not a project dependency).
 import { createRequire } from "node:module";
-import { readFileSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 
 const { chromium } = createRequire(import.meta.url)("playwright");
 const base = process.argv[2] ?? "http://localhost:3000";
 const root = new URL("..", import.meta.url).pathname;
+const phone = process.env.CV_PHONE;
+const pdfDir = `${root}${phone ? "private" : "public"}`;
+if (phone) mkdirSync(pdfDir, { recursive: true });
 
 const browser = await chromium.launch();
 
@@ -19,17 +23,32 @@ for (const lang of ["es", "en"]) {
   await page.setViewportSize({ width: 794, height: 1123 });
   // The PDF takes its title from the document.
   await page.evaluate((t) => (document.title = t), lang === "es" ? "CV de Lucas Sebastián Ramos" : "Lucas Sebastián Ramos, resume");
+  if (phone) {
+    await page.evaluate((number) => {
+      const email = document.querySelector('.cv-sheet a[href^="mailto:"]').closest("li");
+      const item = email.cloneNode(true);
+      const link = item.querySelector("a");
+      link.href = `tel:${number.replace(/[^+\d]/g, "")}`;
+      link.textContent = number;
+      email.after(item);
+    }, phone);
+  }
   const overflow = await page
     .locator(".cv-sheet")
     .evaluate((el) => el.scrollHeight - el.clientHeight);
   if (overflow > 0) throw new Error(`Resume (${lang}) overflows one page by ${overflow}px`);
   await page.pdf({
-    path: `${root}public/CV-Lucas-Sebastian-Ramos-${lang.toUpperCase()}.pdf`,
+    path: `${pdfDir}/CV-Lucas-Sebastian-Ramos-${lang.toUpperCase()}.pdf`,
     preferCSSPageSize: true,
     printBackground: true,
     tagged: true,
   });
   await page.close();
+}
+
+if (phone) {
+  await browser.close();
+  process.exit(0);
 }
 
 // Social image and app icon, drawn on the site itself so they share its font.

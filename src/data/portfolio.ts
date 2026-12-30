@@ -56,7 +56,6 @@ export interface EducationItem {
 export const PROFILE = {
   name: "Lucas Sebastián Ramos",
   email: "lucassramos@uade.edu.ar",
-  phone: "+54 11 3586-8766",
   cvLocation: "José Mármol, Buenos Aires, Argentina",
   githubHandle: "lucassebastianramos",
   githubUrl: "https://github.com/lucassebastianramos",

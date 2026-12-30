@@ -340,37 +340,37 @@ export const PROJECTS: ProjectItem[] = [
     diagramNodes: ["Cloudflare DNS", "Nginx Proxy", "React SPA", "Express + JWT", "Gemini API + PG"],
   },
   {
-    id: "estetica-javo-bulonarg",
+    id: "estetica-javo",
     index: "03",
-    title: "Estética Javo & Bulonarg",
+    title: "Estética Javo",
     subtitle: {
-      es: "Plataformas Comerciales Full-Stack, Pagos & Cloud OCI",
-      en: "Commercial Full-Stack Platforms, Payments & OCI Cloud",
+      es: "Plataforma Comercial Full-Stack, Reservas, Pagos & Cloud OCI",
+      en: "Commercial Full-Stack Platform, Booking, Payments & OCI Cloud",
     },
-    year: "2024 – 2026",
+    year: "2026",
     category: "production",
     visibility: "client",
-    organization: { es: "Clientes Independientes · Buenos Aires", en: "Independent Clients · Buenos Aires" },
+    organization: { es: "Cliente Independiente · Adrogué, Buenos Aires", en: "Independent Client · Adrogué, Buenos Aires" },
     summary: {
-      es: "Diseño y desarrollo end-to-end de sistemas web comerciales y de gestión, integrando Mercado Pago SDK, medición Server-Side en Cloudflare y despliegue en Oracle Cloud (OCI).",
-      en: "End-to-end commercial web platforms and business management systems integrating Mercado Pago SDK, Cloudflare Server-Side Tracking, and Oracle Cloud (OCI) hosting.",
+      es: "Diseño y desarrollo end-to-end de la plataforma web corporativa y de reservas online, integrando Mercado Pago SDK, medición Server-Side en Cloudflare y despliegue en Oracle Cloud (OCI).",
+      en: "End-to-end corporate web and online booking platform integrating Mercado Pago SDK, Cloudflare Server-Side Tracking, and Oracle Cloud (OCI) hosting.",
     },
     problem: {
-      es: "Negocios locales requerían plataformas rápidas orientadas a conversión y gestión interna con pagos integrados, telemetría confiable sin bloqueos y costos de infraestructura optimizados.",
-      en: "Local businesses needed fast conversion-focused web platforms and management tools with reliable checkout, accurate telemetry, and cost-efficient cloud hosting.",
+      es: "El centro necesitaba una plataforma rápida orientada a conversión con reservas directas, pagos integrados, telemetría confiable sin bloqueadores y costos de infraestructura optimizados.",
+      en: "The clinic needed a fast, conversion-focused platform with streamlined booking, integrated payments, reliable telemetry resilient to ad-blockers, and lean cloud hosting.",
     },
     architecture: {
-      es: "Frontend React + TypeScript optimizado para velocidad y CRO, backend con PostgreSQL/MySQL y Prisma ORM, integración directa con Mercado Pago SDK y APIs de LLMs. Infraestructura de medición con Cloudflare Tag Gateway (Server-Side Tracking + DNS) y despliegue productivo sobre Ubuntu Server en Oracle Cloud Infrastructure (OCI).",
-      en: "Conversion-focused React + TypeScript frontend, PostgreSQL/MySQL + Prisma ORM persistence, Mercado Pago SDK checkout, and LLM API integrations. Server-side telemetry via Cloudflare Tag Gateway hosted on Oracle Cloud Infrastructure (OCI) Ubuntu Server instances.",
+      es: "Frontend React + TypeScript optimizado para velocidad y CRO, backend Express con PostgreSQL/MySQL y Prisma ORM, integración directa con Mercado Pago SDK y APIs de LLMs. Infraestructura de medición con Cloudflare Tag Gateway (Server-Side Tracking + DNS) desplegada sobre Ubuntu Server en Oracle Cloud Infrastructure (OCI).",
+      en: "Conversion-focused React + TypeScript frontend, Express backend with PostgreSQL/MySQL and Prisma ORM, Mercado Pago SDK checkout, and LLM API integrations. Server-side telemetry via Cloudflare Tag Gateway hosted on Oracle Cloud Infrastructure (OCI) Ubuntu Server.",
     },
     highlights: {
       es: [
-        "Integración productiva de Mercado Pago SDK y pasarelas de pago.",
+        "Integración productiva de Mercado Pago SDK y flujo de reservas online orientado a conversión.",
         "Arquitectura de medición Server-Side con Cloudflare Tag Gateway y gestión DNS.",
         "Aprovisionamiento, seguridad y despliegue continuo en Oracle Cloud Infrastructure (Ubuntu Server).",
       ],
       en: [
-        "Production integration of Mercado Pago SDK and automated checkout flows.",
+        "Production integration of Mercado Pago SDK and conversion-oriented online booking.",
         "Server-Side Tracking telemetry architecture using Cloudflare Tag Gateway & DNS.",
         "Self-managed production hosting and maintenance on Oracle Cloud Infrastructure (Ubuntu Server).",
       ],
@@ -384,8 +384,52 @@ export const PROJECTS: ProjectItem[] = [
     diagramNodes: ["Cloudflare Edge", "React Frontend", "Mercado Pago SDK", "API + LLMs", "OCI Ubuntu + SQL"],
   },
   {
-    id: "sistema-expedientes",
+    id: "bulonarg-shop",
     index: "04",
+    title: "Bulonarg · Tienda de Bulones",
+    subtitle: {
+      es: "Catálogo Industrial, Ingesta Masiva CSV/Excel & Asistente IA — Banfield",
+      en: "Industrial Fasteners Catalog, Bulk CSV/Excel Ingestion & AI Assistant — Banfield",
+    },
+    year: "2025 – 2026",
+    category: "production",
+    visibility: "client",
+    organization: { es: "Comercio Industrial · Banfield, Buenos Aires", en: "Industrial Hardware Store · Banfield, Buenos Aires" },
+    summary: {
+      es: "Plataforma web comercial y de gestión para bulonera industrial en Banfield con catálogo técnico, carga masiva desde archivos CSV/Excel, panel de ofertas/clientes y asistente de consultas con Google Gemini.",
+      en: "Commercial web and management platform for an industrial fastener store in Banfield featuring a technical catalog, bulk CSV/Excel ingestion, offers/client management, and a Google Gemini assistant.",
+    },
+    problem: {
+      es: "Administrar miles de referencias técnicas de bulones, tuercas y tornillos con actualizaciones frecuentes de listas de precios en planillas generaba fricción operativa y demoras al asesorar clientes.",
+      en: "Managing thousands of fastener SKUs with frequent spreadsheet price-list updates created operational friction and slowed down technical customer inquiries.",
+    },
+    architecture: {
+      es: "Aplicación full-stack en React + TypeScript + Vite con backend Express, Prisma ORM, autenticación JWT/bcrypt y carga de archivos con Multer. Incluye parsers automáticos de catálogos en CSV y Excel (csv-parse / xlsx), asistente técnico potenciado por Google Generative AI (Gemini) y suite de pruebas automatizadas con Vitest.",
+      en: "Full-stack React + TypeScript + Vite application backed by Express, Prisma ORM, JWT/bcrypt auth, and Multer file uploads. Features automated CSV/Excel catalog ingestion (csv-parse / xlsx), a Google Generative AI (Gemini) technical assistant, and a Vitest automated test suite.",
+    },
+    highlights: {
+      es: [
+        "Ingesta y actualización masiva de catálogos técnicos directamente desde planillas CSV y Excel.",
+        "Asistente interactivo de asesoramiento técnico integrado con Google Generative AI (Gemini).",
+        "Backend Express + Prisma + JWT con gestión de ofertas, clientes y suite de tests en Vitest.",
+      ],
+      en: [
+        "Bulk ingestion and catalog updates parsed directly from CSV and Excel price lists.",
+        "Interactive technical advisor integrated with Google Generative AI (Gemini).",
+        "Express + Prisma + JWT backend managing offers and clients, backed by Vitest tests.",
+      ],
+    },
+    stack: ["TypeScript", "React", "Express", "Prisma ORM", "Google Gemini AI", "CSV / Excel (xlsx)", "JWT", "Vitest"],
+    image: "/projects/bulonarg.png",
+    imageAlt: {
+      es: "Captura real de la plataforma web y catálogo industrial de Bulonarg en Banfield",
+      en: "Screenshot of Bulonarg industrial fasteners web platform and catalog in Banfield",
+    },
+    diagramNodes: ["CSV / Excel Lists", "Express + Prisma", "Gemini AI Advisor", "JWT Admin Panel", "React Storefront"],
+  },
+  {
+    id: "sistema-expedientes",
+    index: "05",
     title: "Sistema de Expedientes · Ley Pierri",
     subtitle: {
       es: "Normalización de Excels Fragmentados a PostgreSQL — Hábitat y Tierras",
@@ -424,7 +468,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "churn-insight",
-    index: "05",
+    index: "06",
     title: "Churn Insight",
     subtitle: {
       es: "API REST de Predicción de Abandono · Oracle ONE + No Country",
@@ -463,7 +507,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "sistema-stock-csharp",
-    index: "06",
+    index: "07",
     title: "Sistema de Stock N-Capas",
     subtitle: {
       es: "Gestión de Inventario en C# .NET & Blazor Server",
@@ -502,7 +546,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "fiscaliza-brown-geo",
-    index: "07",
+    index: "08",
     title: "Mapeo Territorial & GeoJSON ETL",
     subtitle: {
       es: "Mapas Interactivos por Localidad, Geocodificación Python & Tablero KPI",
@@ -544,7 +588,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "python-automation-agent",
-    index: "08",
+    index: "09",
     title: "Motor de Automatización & Agente Operativo",
     subtitle: {
       es: "Orquestación de Flujos, Validación Dry-Run & Reportes CSV en Python",
@@ -586,7 +630,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "san-lucas-pwa",
-    index: "09",
+    index: "10",
     title: "Fundación Pastoral San Lucas",
     subtitle: {
       es: "Plataforma Web & PWA Integral de Becas y Gestión",
@@ -630,7 +674,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "hackathon-labitconf",
-    index: "10",
+    index: "11",
     title: "Educación Financiera · Labitconf",
     subtitle: {
       es: "Plataforma Embebible para Billeteras Virtuales y Bancos",

@@ -1,29 +1,31 @@
-# Portfolio — Lucas Sebastián Ramos
+# Portfolio de Lucas Sebastián Ramos
 
-Nuevo portfolio profesional y CV ATS de 1 página construido desde cero con **Next.js 16 (App Router)**, **React 19**, **TypeScript**, **Tailwind CSS v4**, **Motion** y un motor óptico propio de **Apple Liquid Glass** (refracción por Ley de Snell sobre SVG `<feDisplacementMap>` + dispersión cromática + brillo especular Fresnel reactivo al puntero).
+Sitio y CV en español e inglés: [lucassramos.codekatzen.dev](https://lucassramos.codekatzen.dev). Next.js 16, React 19, TypeScript, Tailwind CSS 4 y Motion.
 
-## Arquitectura & Principios
-
-- **Contrato Anti-AI-Slop ([DESIGN.md](./DESIGN.md)):** Cero gradientes violetas/índigo, cero títulos degradados, cero grillas genéricas de 3 columnas con icon-tiles y cero métricas inventadas.
-- **Apple Liquid Glass (HIG-Compliant):** Aplicado exclusivamente a la capa funcional/navegación (dock flotante, filtros segmentados, Spotlight `⌘K`, drawer de casos de estudio, lente óptico interactivo del Hero y toasts), manteniendo el contenido sobre un lienzo editorial nítido de alto contraste.
-- **Dual Mode:** *Optical Porcelain* (claro por defecto) y *Obsidian Titanium* (oscuro), con persistencia local y script anti-flash.
-- **Bilingüe ES / EN:** Cambio instantáneo en portfolio y CV (`/cv`).
-- **CV ATS de 1 Página (`/cv`):** Optimizado para exactamente 1 hoja A4 en español e inglés, con impresión directa (`window.print()`) y PDFs estáticos en `public/`.
-
-## Desarrollo local
+## Desarrollo
 
 ```bash
 npm install
 npm run dev
 ```
 
-Abrí [http://localhost:3000](http://localhost:3000) (y `/cv` para el currículum de 1 página).
+## Dónde está cada cosa
 
-## Build & Deploy en Vercel
+- `src/data/portfolio.ts`: textos, proyectos, experiencia y certificaciones del sitio.
+- `src/data/resume.ts`: contenido del CV (`/cv`).
+- `src/components/liquid-glass`: superficie de vidrio.
+- `DESIGN.md`: reglas de diseño y de textos.
+
+## Regenerar los PDF y la imagen para redes
+
+Después de editar el CV o las capturas, con el sitio compilado y corriendo, y Playwright instalado:
 
 ```bash
-npm run build
-npm run start
+node scripts/render-assets.mjs http://localhost:3000
 ```
 
-Conectá este repositorio directamente en Vercel — Next.js App Router detecta toda la configuración automáticamente.
+El script falla si el CV no entra en una hoja A4.
+
+## Publicación
+
+Vercel publica `main` en producción y genera una vista previa por cada pull request.

@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useCallback, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { Command } from "cmdk";
 import { AnimatePresence, motion } from "motion/react";
@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { LiquidGlassSurface } from "@/components/liquid-glass/LiquidGlassSurface";
 import { useApp } from "@/components/providers/AppProviders";
+import { useDialogFocus } from "@/lib/use-dialog-focus";
 import { PROFILE, PROJECTS, UI_COPY, t, type ProjectItem } from "@/data/portfolio";
 
 interface CommandPaletteProps {
@@ -34,11 +35,15 @@ export function CommandPalette({ onSelectProject }: CommandPaletteProps) {
     showToast,
   } = useApp();
 
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const close = useCallback(() => setCommandOpen(false), [setCommandOpen]);
+  useDialogFocus(dialogRef, commandOpen, close);
+
   const jumpTo = (sectionId: string) => {
     setCommandOpen(false);
     const el = document.getElementById(sectionId);
     if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
+      el.scrollIntoView();
     }
   };
 
@@ -56,10 +61,11 @@ export function CommandPalette({ onSelectProject }: CommandPaletteProps) {
     <AnimatePresence>
       {commandOpen && (
         <div
-          className="no-print fixed inset-0 z-50 flex items-start justify-center px-4 pt-[14vh]"
+          ref={dialogRef}
+          className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-[14vh]"
           role="dialog"
           aria-modal="true"
-          aria-label="Spotlight command palette"
+          aria-label={t(UI_COPY.command.label, locale)}
         >
           {/* Dimming optical veil */}
           <motion.div
@@ -68,31 +74,29 @@ export function CommandPalette({ onSelectProject }: CommandPaletteProps) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.16 }}
             onClick={() => setCommandOpen(false)}
-            className="fixed inset-0 bg-black/30 backdrop-blur-[3px] dark:bg-black/55"
+            className="fixed inset-0 bg-black/25 dark:bg-black/45"
           />
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: -8 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
+            initial={{ scale: 0.97, y: -8 }}
+            animate={{ scale: 1, y: 0, opacity: 1 }}
             exit={{ opacity: 0, scale: 0.97, y: -6 }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
             className="relative z-10 w-full max-w-[560px]"
           >
             <LiquidGlassSurface variant="regular" radius={22} bezelWidth={18}>
               <Command
+                label={t(UI_COPY.command.label, locale)}
                 className="flex flex-col overflow-hidden"
-                onKeyDown={(e) => {
-                  if (e.key === "Escape") setCommandOpen(false);
-                }}
               >
                 <div className="flex items-center gap-3 border-b border-hairline px-4 py-3.5">
                   <Search className="h-4 w-4 shrink-0 text-ink-tertiary" strokeWidth={1.75} />
                   <Command.Input
                     autoFocus
                     placeholder={t(UI_COPY.command.placeholder, locale)}
-                    className="w-full bg-transparent text-sm text-ink placeholder:text-ink-tertiary focus:outline-none"
+                    className="w-full bg-transparent text-base text-ink placeholder:text-ink-secondary focus:outline-none"
                   />
-                  <kbd className="rounded-md border border-hairline px-1.5 py-0.5 font-mono text-[10px] text-ink-tertiary">
+                  <kbd className="rounded-md border border-hairline px-1.5 py-0.5 text-[11px] text-ink-secondary">
                     ESC
                   </kbd>
                 </div>
@@ -104,7 +108,7 @@ export function CommandPalette({ onSelectProject }: CommandPaletteProps) {
 
                   <Command.Group
                     heading={t(UI_COPY.command.groups.actions, locale)}
-                    className="[&_[cmdk-group-heading]]:px-2.5 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.12em] [&_[cmdk-group-heading]]:text-ink-tertiary"
+                    className="[&_[cmdk-group-heading]]:px-2.5 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:text-ink-secondary"
                   >
                     <Command.Item
                       onSelect={() => {
@@ -114,10 +118,9 @@ export function CommandPalette({ onSelectProject }: CommandPaletteProps) {
                       className="flex cursor-pointer items-center justify-between rounded-xl px-3 py-2.5 text-sm text-ink transition-colors aria-selected:bg-black/6 dark:aria-selected:bg-white/10"
                     >
                       <span className="flex items-center gap-2.5">
-                        <FileText className="h-4 w-4 text-accent" strokeWidth={1.7} />
+                        <FileText className="h-4 w-4 text-ink-secondary" strokeWidth={1.7} />
                         {t(UI_COPY.command.openCv, locale)}
                       </span>
-                      <span className="font-mono text-[11px] text-ink-tertiary">/cv</span>
                     </Command.Item>
 
                     <Command.Item
@@ -126,7 +129,7 @@ export function CommandPalette({ onSelectProject }: CommandPaletteProps) {
                     >
                       <span className="flex items-center gap-2.5">
                         <Copy className="h-4 w-4 text-ink-secondary" strokeWidth={1.7} />
-                        {t(UI_COPY.command.copyEmail, locale)}
+                        {t(UI_COPY.sections.contact.copyEmail, locale)}
                       </span>
                     </Command.Item>
 
@@ -157,9 +160,6 @@ export function CommandPalette({ onSelectProject }: CommandPaletteProps) {
                       <span className="flex items-center gap-2.5">
                         <Globe className="h-4 w-4 text-ink-secondary" strokeWidth={1.7} />
                         {t(UI_COPY.command.toggleLang, locale)}
-                      </span>
-                      <span className="font-mono text-[11px] uppercase text-ink-tertiary">
-                        {locale === "es" ? "ES → EN" : "EN → ES"}
                       </span>
                     </Command.Item>
 
@@ -192,9 +192,9 @@ export function CommandPalette({ onSelectProject }: CommandPaletteProps) {
 
                   <Command.Group
                     heading={t(UI_COPY.command.groups.navigate, locale)}
-                    className="mt-1 [&_[cmdk-group-heading]]:px-2.5 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.12em] [&_[cmdk-group-heading]]:text-ink-tertiary"
+                    className="mt-1 [&_[cmdk-group-heading]]:px-2.5 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:text-ink-secondary"
                   >
-                    {(["work", "experience", "specs", "perspective", "contact"] as const).map(
+                    {(["work", "experience", "specs", "music", "contact"] as const).map(
                       (id) => (
                         <Command.Item
                           key={id}
@@ -202,7 +202,6 @@ export function CommandPalette({ onSelectProject }: CommandPaletteProps) {
                           className="flex cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-sm text-ink transition-colors aria-selected:bg-black/6 dark:aria-selected:bg-white/10"
                         >
                           <span>{t(UI_COPY.nav[id], locale)}</span>
-                          <span className="font-mono text-[11px] text-ink-tertiary">#{id}</span>
                         </Command.Item>
                       )
                     )}
@@ -210,7 +209,7 @@ export function CommandPalette({ onSelectProject }: CommandPaletteProps) {
 
                   <Command.Group
                     heading={t(UI_COPY.command.groups.projects, locale)}
-                    className="mt-1 [&_[cmdk-group-heading]]:px-2.5 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.12em] [&_[cmdk-group-heading]]:text-ink-tertiary"
+                    className="mt-1 [&_[cmdk-group-heading]]:px-2.5 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:text-ink-secondary"
                   >
                     {PROJECTS.map((project) => (
                       <Command.Item
@@ -226,7 +225,7 @@ export function CommandPalette({ onSelectProject }: CommandPaletteProps) {
                           <FolderGit2 className="h-3.5 w-3.5 shrink-0 text-ink-tertiary" strokeWidth={1.7} />
                           <span className="truncate">{project.title}</span>
                         </span>
-                        <span className="ml-3 shrink-0 font-mono text-[11px] text-ink-tertiary">
+                        <span className="ml-3 shrink-0 text-[13px] tabular-nums text-ink-secondary">
                           {project.year}
                         </span>
                       </Command.Item>

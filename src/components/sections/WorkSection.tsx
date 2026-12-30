@@ -1,18 +1,11 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
-import { ArrowRight, ArrowUpRight, Lock } from "lucide-react";
-import { LiquidGlassSurface } from "@/components/liquid-glass/LiquidGlassSurface";
+import { ArrowUpRight, ChevronRight, Lock } from "lucide-react";
 import { useApp } from "@/components/providers/AppProviders";
-import {
-  PROJECTS,
-  UI_COPY,
-  t,
-  type ProjectCategory,
-  type ProjectItem,
-} from "@/data/portfolio";
+import { PROJECTS, UI_COPY, t, type ProjectCategory, type ProjectItem } from "@/data/portfolio";
 
 type FilterValue = "all" | ProjectCategory;
 
@@ -20,271 +13,149 @@ interface WorkSectionProps {
   onSelectProject: (project: ProjectItem) => void;
 }
 
-const FILTER_OPTIONS: FilterValue[] = ["all", "production", "architecture", "private"];
+const FILTER_OPTIONS: FilterValue[] = ["all", "production", "other", "private"];
 
 export function WorkSection({ onSelectProject }: WorkSectionProps) {
   const { locale } = useApp();
   const [filter, setFilter] = useState<FilterValue>("all");
-
   const copy = UI_COPY.sections.work;
 
-  const { flagshipProjects, ledgerProjects } = useMemo(() => {
-    const filtered =
-      filter === "all" ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
-    const flagships =
-      filter === "all" || filter === "production"
-        ? filtered.filter((p) => p.featured)
-        : [];
-    const ledger =
-      flagships.length > 0 ? filtered.filter((p) => !p.featured) : filtered;
-    return { flagshipProjects: flagships, ledgerProjects: ledger };
-  }, [filter]);
+  const visible = filter === "all" ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
+  const featured = visible.filter((p) => p.featured);
+  const rest = visible.filter((p) => !p.featured);
 
   return (
     <section
       id="work"
-      className="mx-auto w-full max-w-[1160px] scroll-mt-24 border-t border-hairline px-5 py-20 sm:px-8 md:py-28"
+      className="mx-auto w-full max-w-[1160px] scroll-mt-20 px-5 py-16 sm:px-8 md:py-24"
     >
-      {/* Header + Apple Liquid Glass Segmented Control */}
-      <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-        <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-tertiary">
-            {copy.index} / {t(UI_COPY.nav.work, locale)}
-          </p>
-          <h2 className="mt-2.5 text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-[2.35rem]">
-            {t(copy.title, locale)}
-          </h2>
-          <p className="mt-3 max-w-[54ch] text-[15px] leading-relaxed text-ink-secondary">
-            {t(copy.subtitle, locale)}
-          </p>
-        </div>
+      <h2 className="text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-[2.5rem]">
+        {t(copy.title, locale)}
+      </h2>
+      <p className="mt-3 max-w-[56ch] text-base leading-relaxed text-ink-secondary">
+        {t(copy.subtitle, locale)}
+      </p>
 
-        {/* Liquid Glass Segmented Filter Bar */}
-        <LiquidGlassSurface
-          variant="regular"
-          radius={999}
-          bezelWidth={13}
-          className="max-w-full shrink-0 self-start md:self-auto"
-        >
-          <div
-            role="tablist"
-            aria-label="Filter projects"
-            className="flex items-center overflow-x-auto p-1"
-          >
-            {FILTER_OPTIONS.map((opt) => {
-              const active = filter === opt;
-              return (
-                <button
-                  key={opt}
-                  role="tab"
-                  type="button"
-                  aria-selected={active}
-                  onClick={() => setFilter(opt)}
-                  className={`relative cursor-pointer whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
-                    active ? "text-ink" : "text-ink-secondary hover:text-ink"
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="work-filter-pill"
-                      transition={{ type: "spring", stiffness: 460, damping: 34 }}
-                      className="absolute inset-0 -z-10 rounded-full"
-                      style={{
-                        backgroundColor: "var(--glass-pill-active)",
-                        boxShadow: "var(--glass-pill-shadow)",
-                      }}
-                    />
-                  )}
-                  {t(copy.filters[opt], locale)}
-                </button>
-              );
-            })}
-          </div>
-        </LiquidGlassSurface>
-      </div>
-
-      {/* Asymmetric Flagship Systems (Top 2 Production Systems) */}
-      {flagshipProjects.length > 0 && (
-        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {flagshipProjects.map((project, idx) => (
-            <article
-              key={project.id}
-              onClick={() => onSelectProject(project)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  onSelectProject(project);
-                }
-              }}
-              tabIndex={0}
-              role="button"
-              className={`group flex cursor-pointer flex-col justify-between rounded-[24px] border border-hairline bg-surface p-6 transition-all duration-200 hover:border-hairline-strong sm:p-7 ${
-                idx === 0 ? "lg:col-span-7" : "lg:col-span-5"
+      <div
+        role="group"
+        aria-label={t(copy.filterLabel, locale)}
+        className="-mx-5 mt-7 flex gap-1 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:px-0"
+      >
+        {FILTER_OPTIONS.map((opt) => {
+          const active = filter === opt;
+          return (
+            <button
+              key={opt}
+              type="button"
+              aria-pressed={active}
+              onClick={() => setFilter(opt)}
+              className={`relative isolate h-9 shrink-0 cursor-pointer rounded-full px-3.5 text-sm font-medium outline-offset-[-2px]! transition-colors ${
+                active ? "text-ink" : "text-ink-secondary hover:text-ink"
               }`}
             >
-              <div>
-                <div className="flex items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-tertiary">
-                  <span className="flex items-center gap-2">
-                    <span className="text-accent">{project.index}</span>
-                    <span>·</span>
-                    <span>{t(copy.flagship, locale)}</span>
-                  </span>
-                  <span>{project.year}</span>
+              {active && (
+                <motion.span
+                  layoutId="work-filter-pill"
+                  transition={{ type: "spring", stiffness: 460, damping: 38 }}
+                  className="absolute inset-0 -z-10 rounded-full bg-ink/8"
+                />
+              )}
+              {t(copy.filters[opt], locale)}
+            </button>
+          );
+        })}
+      </div>
+
+      {featured.length > 0 && (
+        <div className="mt-9 grid grid-cols-1 gap-x-8 gap-y-12 lg:grid-cols-2">
+          {featured.map((project) => (
+            <article key={project.id} className="group relative">
+              {project.image && (
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-hairline bg-subtle">
+                  <Image
+                    src={project.image}
+                    alt={project.imageAlt ? t(project.imageAlt, locale) : ""}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 550px"
+                    className="object-cover object-left-top"
+                  />
                 </div>
-
-                {/* Authentic live application preview frame */}
-                {project.image && (
-                  <div className="relative mt-4 aspect-[16/10] w-full overflow-hidden rounded-[16px] border border-hairline bg-subtle">
-                    <Image
-                      src={project.image}
-                      alt={project.imageAlt ? t(project.imageAlt, locale) : project.title}
-                      fill
-                      sizes={idx === 0 ? "(max-width: 1024px) 100vw, 58vw" : "(max-width: 1024px) 100vw, 42vw"}
-                      className="scale-[1.015] object-cover object-left-top transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.045]"
-                    />
-                  </div>
-                )}
-
-                <h3 className="mt-5 text-2xl font-semibold tracking-[-0.025em] text-ink transition-colors group-hover:text-accent">
-                  {project.title}
+              )}
+              <div className="mt-5 flex items-baseline justify-between gap-4">
+                <h3 className="text-xl font-semibold tracking-[-0.02em] text-ink transition-colors group-hover:text-accent">
+                  <button
+                    type="button"
+                    onClick={() => onSelectProject(project)}
+                    className="cursor-pointer text-left after:absolute after:inset-0"
+                  >
+                    {project.title}
+                  </button>
                 </h3>
-                <p className="mt-1 text-sm font-medium text-ink-secondary">
-                  {t(project.subtitle, locale)}
-                </p>
-
-                <p className="mt-4 text-[14.5px] leading-[1.65] text-ink-secondary">
-                  {t(project.summary, locale)}
-                </p>
-
-                {/* Crisp architectural flow line */}
-                <div className="mt-5 flex flex-wrap items-center gap-1.5 border-y border-hairline py-3">
-                  {project.diagramNodes.map((node, nodeIdx) => (
-                    <React.Fragment key={node}>
-                      <span className="font-mono text-[11px] text-ink">{node}</span>
-                      {nodeIdx < project.diagramNodes.length - 1 && (
-                        <ArrowRight
-                          className="h-3 w-3 text-ink-tertiary"
-                          strokeWidth={1.6}
-                        />
-                      )}
-                    </React.Fragment>
-                  ))}
-                </div>
+                <span className="shrink-0 text-sm tabular-nums text-ink-tertiary">{project.year}</span>
               </div>
-
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink group-hover:text-accent">
-                  <span>{t(copy.inspect, locale)}</span>
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+              <p className="mt-2 text-base leading-[1.6] text-ink-secondary">
+                {t(project.summary, locale)}
+              </p>
+              <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm font-medium">
+                <span aria-hidden="true" className="text-accent">
+                  {t(copy.open, locale)}
                 </span>
-
-                <div
-                  className="flex items-center gap-3 font-mono text-[11px]"
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  {project.liveUrl && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-accent hover:underline"
-                    >
-                      <span>{t(copy.liveBadge, locale)}</span>
-                      <ArrowUpRight className="h-3 w-3" />
-                    </a>
-                  )}
-                  {project.repoUrl && (
-                    <a
-                      href={project.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-ink-secondary hover:text-ink hover:underline"
-                    >
-                      <span>GitHub</span>
-                      <ArrowUpRight className="h-3 w-3" />
-                    </a>
-                  )}
-                </div>
+                {[
+                  { label: t(copy.liveLink, locale), href: project.liveUrl },
+                  { label: t(copy.repoLink, locale), href: project.repoUrl },
+                ].map(
+                  (link) =>
+                    link.href && (
+                      <a
+                        key={link.label}
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="relative z-10 inline-flex items-center gap-1 py-1 text-ink-secondary hover:text-ink"
+                      >
+                        {link.label}
+                        <span className="sr-only">: {project.title}</span>
+                        <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+                      </a>
+                    )
+                )}
               </div>
             </article>
           ))}
         </div>
       )}
 
-      {/* Editorial Engineering Ledger (Hairline rows — zero card-in-card soup) */}
-      <div className="mt-10 border-t border-hairline">
-        {ledgerProjects.map((project) => (
-          <div
+      <ul className={`${featured.length > 0 ? "mt-14" : "mt-9"} border-t border-hairline`}>
+        {rest.map((project) => (
+          <li
             key={project.id}
-            role="button"
-            tabIndex={0}
-            onClick={() => onSelectProject(project)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                onSelectProject(project);
-              }
-            }}
-            className="group grid cursor-pointer grid-cols-1 items-baseline gap-3 border-b border-hairline px-2 py-5 transition-colors hover:bg-surface sm:px-4 md:grid-cols-12 md:gap-4"
+            className="group relative grid grid-cols-[1fr_auto] items-center gap-x-5 gap-y-1 border-b border-hairline py-4 md:grid-cols-12"
           >
-            <div className="flex items-center justify-between md:col-span-4 md:block">
-              <div className="flex items-center gap-3">
-                <span className="font-mono text-[11px] text-ink-tertiary">
-                  {project.index}
-                </span>
-                {project.image && (
-                  <div className="relative hidden h-11 w-[74px] shrink-0 overflow-hidden rounded-lg border border-hairline bg-subtle sm:block">
-                    <Image
-                      src={project.image}
-                      alt={project.imageAlt ? t(project.imageAlt, locale) : project.title}
-                      fill
-                      sizes="74px"
-                      className="scale-[1.02] object-cover object-left-top transition-transform duration-300 group-hover:scale-[1.08]"
-                    />
-                  </div>
-                )}
-                <div>
-                  <h3 className="text-[15.5px] font-semibold tracking-[-0.015em] text-ink transition-colors group-hover:text-accent">
-                    {project.title}
-                  </h3>
-                  <p className="mt-0.5 font-mono text-[11px] text-ink-tertiary">
-                    {t(project.organization, locale)}
-                  </p>
-                </div>
-              </div>
-              <span className="font-mono text-[11px] text-ink-tertiary md:hidden">
-                {project.year}
-              </span>
-            </div>
-
             <div className="md:col-span-5">
-              <p className="text-[14px] leading-relaxed text-ink-secondary">
-                {t(project.subtitle, locale)}
-              </p>
-              <p className="mt-1 font-mono text-[11px] text-ink-tertiary">
-                {project.stack.slice(0, 4).join(" · ")}
-              </p>
+                <h3 className="text-base font-semibold tracking-[-0.01em] text-ink transition-colors group-hover:text-accent">
+                  <button
+                    type="button"
+                    onClick={() => onSelectProject(project)}
+                    className="cursor-pointer text-left after:absolute after:inset-0"
+                  >
+                    {project.title}
+                  </button>
+                </h3>
+                <p className="text-sm text-ink-tertiary">{t(project.organization, locale)}</p>
             </div>
-
-            <div className="flex items-center justify-between md:col-span-3 md:justify-end md:gap-4">
-              {project.visibility === "private" ? (
-                <span className="inline-flex items-center gap-1 font-mono text-[11px] text-ink-tertiary">
-                  <Lock className="h-3 w-3" strokeWidth={1.7} />
-                  {t(copy.privateBadge, locale)}
-                </span>
-              ) : (
-                <span className="hidden font-mono text-[11px] text-ink-tertiary md:inline">
-                  {project.year}
-                </span>
+            <p className="col-start-1 text-[15px] text-ink-secondary md:col-span-5 md:col-start-auto">
+              {t(project.subtitle, locale)}
+            </p>
+            <div className="col-start-2 row-span-2 row-start-1 flex items-center justify-end gap-3 text-sm tabular-nums text-ink-tertiary md:col-span-2 md:col-start-auto md:row-span-1 md:row-start-auto">
+              {project.category === "private" && (
+                <Lock aria-label={t(copy.codePrivateNote, locale)} className="h-3.5 w-3.5" strokeWidth={1.8} />
               )}
-              <span className="inline-flex items-center gap-1 text-xs font-medium text-ink-secondary transition-colors group-hover:text-accent">
-                <span className="md:hidden">{t(copy.inspect, locale)}</span>
-                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </span>
+              <span className="hidden sm:inline">{project.year}</span>
+              <ChevronRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.8} />
             </div>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }

@@ -1,10 +1,22 @@
 import type { Metadata } from "next";
 import { ResumeDocument } from "@/components/cv/ResumeDocument";
 
+const title = "CV de Lucas Sebastián Ramos | Desarrollador backend y full-stack";
+const description =
+  "Currículum de una página, en español e inglés, con versión en PDF. Experiencia, proyectos, educación y certificaciones.";
+
 export const metadata: Metadata = {
-  title: "CV — Lucas Sebastián Ramos | Backend, Full-Stack & Cloud",
-  description:
-    "Currículum ATS de 1 página (ES/EN) de Lucas Sebastián Ramos — Técnico en Programación, Ingeniería Informática (UADE) y Oracle OCI Certified.",
+  title,
+  description,
+  alternates: { canonical: "/cv" },
+  openGraph: {
+    title,
+    description,
+    url: "/cv",
+    type: "profile",
+    locale: "es_AR",
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }],
+  },
 };
 
 export default function CvPage() {

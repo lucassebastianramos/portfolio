@@ -9,7 +9,7 @@ import React, {
   useState,
   useSyncExternalStore,
 } from "react";
-import Lenis from "lenis";
+import { MotionConfig } from "motion/react";
 
 export type Theme = "light" | "dark";
 export type Locale = "es" | "en";
@@ -77,54 +77,27 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
   const [toast, setToast] = useState<ToastMessage | null>(null);
   const [scrollLocked, setScrollLocked] = useState(false);
 
-  const lenisRef = useRef<Lenis | null>(null);
   const toastTimerRef = useRef<number | null>(null);
 
   // Sync DOM attributes when theme or locale changes
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.classList.toggle("dark", theme === "dark");
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", theme === "dark" ? "#0a0b0d" : "#f7f7f5");
   }, [theme]);
 
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
 
-  // Initialize silky Lenis scroll physics (respecting prefers-reduced-motion)
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (mq.matches) return;
-
-    const lenis = new Lenis({
-      duration: 1.05,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      touchMultiplier: 1.4,
-    });
-    lenisRef.current = lenis;
-
-    let rafId = 0;
-    const raf = (time: number) => {
-      lenis.raf(time);
-      rafId = window.requestAnimationFrame(raf);
-    };
-    rafId = window.requestAnimationFrame(raf);
-
-    return () => {
-      window.cancelAnimationFrame(rafId);
-      lenis.destroy();
-      lenisRef.current = null;
-    };
-  }, []);
-
-  // Pause Lenis and lock body scroll when sheets/command palette are open
+  // Lock body scroll when sheets/command palette are open
   useEffect(() => {
     const locked = scrollLocked || commandOpen;
     if (locked) {
-      lenisRef.current?.stop();
       document.body.style.overflow = "hidden";
     } else {
-      lenisRef.current?.start();
       document.body.style.overflow = "";
     }
     return () => {
@@ -191,7 +164,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
         setScrollLocked,
       }}
     >
-      {children}
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
     </AppContext.Provider>
   );
 }

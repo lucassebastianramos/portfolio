@@ -7,8 +7,8 @@ import { useApp } from "@/components/providers/AppProviders";
 import { PROJECTS, t, type ProjectItem } from "@/data/portfolio";
 
 const LENS_SIZE = 148;
-// Not the featured projects: those are shown large right below the hero.
-const STAGE_IDS = ["estetica-javo", "bulonarg-shop", "san-lucas-pwa"];
+// Three contrasting live captures shown under the hero glass lens.
+const STAGE_IDS = ["estetica-javo", "bulonarg-shop", "tecnica7-web"];
 const STAGE_PROJECTS = STAGE_IDS.flatMap((id) => PROJECTS.filter((p) => p.id === id));
 
 interface GlassLensStageProps {

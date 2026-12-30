@@ -385,32 +385,6 @@ export const PROJECTS: ProjectItem[] = [
     stack: ["Python", "asyncio", "Playwright", "CSV"],
   },
   {
-    id: "san-lucas-pwa",
-    title: "Fundación Pastoral San Lucas",
-    subtitle: { es: "Gestión de becas universitarias", en: "University scholarship management" },
-    year: "2026",
-    category: "private",
-    organization: { es: "Con el equipo Codekatzen", en: "With the Codekatzen team" },
-    summary: {
-      es: "Sitio y aplicación instalable para postularse a becas, seguirlas y administrarlas.",
-      en: "Website and installable app for applying to, tracking and managing scholarships.",
-    },
-    problem: {
-      es: "La fundación necesitaba reunir postulaciones, documentación y comunicación en un solo lugar, cómodo de usar desde el celular.",
-      en: "The foundation needed applications, documents and communication in one place that was easy to use from a phone.",
-    },
-    build: {
-      es: "Aplicación en TypeScript que se instala como PWA, con recorridos distintos para postulantes, becarios y coordinación.",
-      en: "TypeScript application that installs as a PWA, with separate flows for applicants, scholarship holders and coordinators.",
-    },
-    stack: ["TypeScript", "PWA"],
-    image: "/screenshots/san-lucas.png",
-    imageAlt: {
-      es: "Página de inicio de la Fundación Pastoral Universitaria San Lucas",
-      en: "Home page of Fundación Pastoral Universitaria San Lucas",
-    },
-  },
-  {
     id: "hackathon-labitconf",
     title: "Educación financiera para billeteras",
     subtitle: { es: "Módulos que se integran por API", en: "Learning modules delivered through an API" },

@@ -386,41 +386,41 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "sistema-expedientes",
     index: "04",
-    title: "Sistema de Expedientes",
+    title: "Sistema de Expedientes · Ley Pierri",
     subtitle: {
-      es: "Gestión Administrativa Municipal — Hábitat y Tierras",
-      en: "Municipal Case Management — Housing & Land Secretariat",
+      es: "Normalización de Excels Fragmentados a PostgreSQL — Hábitat y Tierras",
+      en: "Fragmented Excel-to-PostgreSQL Normalization — Housing & Land Secretariat",
     },
     year: "2025",
     category: "production",
     visibility: "client",
     organization: { es: "Municipalidad de Lomas de Zamora", en: "Municipality of Lomas de Zamora" },
     summary: {
-      es: "Sistema interno full-stack desarrollado durante prácticas profesionalizantes para digitalizar y trazar expedientes administrativos en entornos virtualizados Linux.",
-      en: "Internal full-stack case-tracking platform built during a municipal systems internship to digitize administrative workflows on virtualized Linux servers.",
+      es: "Sistema interno full-stack fruto de investigación de campo junto a empleados municipales (Product Owners), modelando el dominio legal de la Ley Pierri y unificando planillas Excel individuales en una base relacional normalizada.",
+      en: "Internal full-stack case-tracking platform built through field discovery with municipal staff (Product Owners), modeling Ley Pierri land-regularization rules and consolidating siloed per-employee Excel sheets into a normalized relational database.",
     },
     problem: {
-      es: "El seguimiento de trámites y expedientes de la Secretaría de Hábitat y Tierras dependía de procesos manuales dispersos con baja trazabilidad entre áreas.",
-      en: "Administrative case tracking relied on fragmented manual procedures with limited visibility across municipal departments.",
+      es: "Cada empleado administrativo llevaba su propio archivo Excel con criterios y columnas distintas para expedientes bajo la Ley Pierri, generando duplicados, inconsistencias y pérdida de trazabilidad entre áreas.",
+      en: "Each municipal clerk maintained an independent Excel spreadsheet with inconsistent columns for Ley Pierri regularization cases, causing duplicates, data drift, and poor cross-team traceability.",
     },
     architecture: {
-      es: "Aplicación web en React, TypeScript y Node.js respaldada por PostgreSQL y Prisma ORM, desplegada sobre máquina virtual Ubuntu Server con foco en integridad de datos, roles administrativos y soporte directo al usuario final.",
-      en: "React, TypeScript, and Node.js web platform backed by PostgreSQL and Prisma ORM, deployed on a virtualized Ubuntu Server environment with strict relational integrity and direct administrative user support.",
+      es: "Tras un relevamiento de campo codo a codo con los Product Owners municipales y estudio de las reglas de la Ley Pierri, se diseñó un esquema relacional normalizado en PostgreSQL con Prisma ORM para migrar y consolidar las planillas fragmentadas. Frontend React + TypeScript, API Node.js y despliegue productivo sobre máquina virtual Linux (Ubuntu Server).",
+      en: "Following direct field interviews with municipal Product Owners and domain analysis of Ley Pierri workflows, designed a normalized PostgreSQL schema with Prisma ORM to unify siloed spreadsheets. Built with React, TypeScript, and Node.js, deployed internally on a virtualized Ubuntu Server (Linux) VM.",
     },
     highlights: {
       es: [
-        "Relevamiento de requerimientos directo con usuarios administrativos municipales.",
-        "Modelado relacional y capa de persistencia con PostgreSQL + Prisma ORM.",
-        "Despliegue interno en entornos virtualizados Ubuntu Server.",
+        "Investigación de campo directa con Product Owners municipales y modelado de dominio legal (Ley Pierri).",
+        "Consolidación y normalización de múltiples planillas Excel individuales en un esquema único PostgreSQL + Prisma ORM.",
+        "Despliegue interno y soporte funcional sobre entornos virtualizados Linux (Ubuntu Server).",
       ],
       en: [
-        "Direct requirements discovery and iterative feedback with municipal staff.",
-        "Relational schema design and data persistence using PostgreSQL + Prisma ORM.",
-        "Internal deployment and troubleshooting on Ubuntu Server VMs.",
+        "Direct field research with municipal Product Owners and legal domain modeling (Ley Pierri).",
+        "Consolidated and normalized fragmented per-employee Excel spreadsheets into a unified PostgreSQL + Prisma schema.",
+        "Internal deployment, user onboarding, and troubleshooting on virtualized Ubuntu Server (Linux) VMs.",
       ],
     },
-    stack: ["TypeScript", "React", "Node.js", "PostgreSQL", "Prisma ORM", "Ubuntu Server"],
-    diagramNodes: ["Admin Users", "React + TS UI", "Node.js API", "Prisma ORM", "PostgreSQL VM"],
+    stack: ["PostgreSQL", "Data Normalization", "Excel → SQL", "TypeScript", "React", "Node.js", "Prisma ORM", "Ubuntu Server"],
+    diagramNodes: ["Siloed Excels", "Field Discovery", "Normalized PG Schema", "Node + Prisma API", "Ubuntu VM"],
   },
   {
     id: "churn-insight",
@@ -501,8 +501,50 @@ export const PROJECTS: ProjectItem[] = [
     diagramNodes: ["Blazor UI", "DI Container", "Domain Services", "Repositories", "SQL Server"],
   },
   {
-    id: "python-automation-agent",
+    id: "fiscaliza-brown-geo",
     index: "07",
+    title: "Mapeo Territorial & GeoJSON ETL",
+    subtitle: {
+      es: "Mapas Interactivos por Localidad, Geocodificación Python & Tablero KPI",
+      en: "Interactive District Mapping, Python Geocoding ETL & KPI Dashboard",
+    },
+    year: "2025",
+    category: "architecture",
+    visibility: "client",
+    organization: {
+      es: "Civic-Tech & Geodatos · Almirante Brown",
+      en: "Civic-Tech & Geospatial · Almirante Brown",
+    },
+    summary: {
+      es: "Plataforma de monitoreo territorial y seguimiento de incidencias por distrito con mapas interactivos Leaflet/OpenStreetMap, alimentada por un pipeline Python que convierte ordenanzas textuales en polígonos GeoJSON.",
+      en: "Territorial monitoring and district incident-tracking platform built with interactive Leaflet/OpenStreetMap layers, fed by a Python ETL script converting municipal text ordinances into geocoded GeoJSON polygons.",
+    },
+    problem: {
+      es: "Los límites barriales y circuitos distritales solo existían en descripciones textuales de ordenanzas municipales y planillas Excel sin georreferenciación interactiva para seguimiento operativo.",
+      en: "Neighborhood boundaries and district zones existed only as raw municipal ordinance text and static spreadsheets without interactive geospatial visualization.",
+    },
+    architecture: {
+      es: "Script ETL en Python (geopy + geojson + Nominatim / OpenStreetMap con caché local de geocodificación) que parsea intersecciones de calles de la Ordenanza Municipal N° 13.906 en polígonos GeoJSON válidos. Frontend en React + TypeScript con React-Leaflet, TanStack Table, Recharts, ingesta de planillas (xlsx) y exportación de reportes en PDF (jsPDF) con control jerárquico de roles.",
+      en: "Python ETL pipeline (geopy + geojson + Nominatim/OpenStreetMap with persistent local geocode caching) parsing Municipal Ordinance #13,906 street intersections into GeoJSON polygons. React + TypeScript dashboard featuring React-Leaflet, TanStack Table, Recharts KPIs, Excel (xlsx) parsing, and PDF reporting (jsPDF) with role-based access.",
+    },
+    highlights: {
+      es: [
+        "Pipeline Python (geopy + geojson + Nominatim + caché JSON) generando polígonos GeoJSON reales desde texto legal.",
+        "Visualización territorial interactiva con Leaflet / OpenStreetMap, capas por localidad y panel KPI en Recharts.",
+        "Ingesta y exportación de datos tabulares (xlsx / jsPDF) con control jerárquico de usuarios y reportes en tiempo real.",
+      ],
+      en: [
+        "Python ETL pipeline (geopy + geojson + Nominatim + JSON cache) generating valid GeoJSON polygons from ordinance text.",
+        "Interactive territorial maps with Leaflet / OpenStreetMap, locality overlays, and real-time Recharts KPI dashboards.",
+        "Spreadsheet ingestion (xlsx), PDF report export (jsPDF), and role-based incident tracking.",
+      ],
+    },
+    stack: ["Python", "GeoJSON", "Leaflet / OpenStreetMap", "React", "TypeScript", "Recharts", "Excel (xlsx)", "Prisma"],
+    diagramNodes: ["Ordinance Text", "Python Geopy ETL", "GeoJSON Polygons", "Leaflet Map UI", "KPIs & XLSX/PDF"],
+  },
+  {
+    id: "python-automation-agent",
+    index: "08",
     title: "Motor de Automatización & Agente Operativo",
     subtitle: {
       es: "Orquestación de Flujos, Validación Dry-Run & Reportes CSV en Python",
@@ -544,7 +586,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "san-lucas-pwa",
-    index: "08",
+    index: "09",
     title: "Fundación Pastoral San Lucas",
     subtitle: {
       es: "Plataforma Web & PWA Integral de Becas y Gestión",
@@ -588,7 +630,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "hackathon-labitconf",
-    index: "09",
+    index: "10",
     title: "Educación Financiera · Labitconf",
     subtitle: {
       es: "Plataforma Embebible para Billeteras Virtuales y Bancos",
@@ -710,15 +752,15 @@ export const EXPERIENCE: ExperienceItem[] = [
     tag: { es: "Sector Público", en: "Public Sector" },
     bullets: {
       es: [
-        "Desarrollo full-stack del sistema interno de expedientes para la Secretaría de Hábitat y Tierras con TypeScript, React, Node.js, PostgreSQL y Prisma ORM.",
-        "Despliegue en entorno virtualizado Linux (VM Ubuntu Server), relevamiento directo con usuarios administrativos y resolución de incidencias.",
+        "Investigación de campo codo a codo con empleados municipales (Product Owners) para modelar el circuito legal de expedientes de la Ley Pierri (Secretaría de Hábitat y Tierras).",
+        "Consolidación y normalización de múltiples planillas Excel individuales en una base relacional PostgreSQL + Prisma ORM con backend Node.js/TypeScript y frontend React desplegado en VM Ubuntu Server.",
       ],
       en: [
-        "Developed the internal case-management platform for the Housing & Land Secretariat using TypeScript, React, Node.js, PostgreSQL, and Prisma ORM.",
-        "Deployed on virtualized Ubuntu Server VMs while leading requirements discovery and end-user support with administrative staff.",
+        "Conducted field discovery alongside municipal staff (Product Owners) to model Ley Pierri land-regularization workflows for the Housing & Land Secretariat.",
+        "Consolidated and normalized fragmented per-employee Excel spreadsheets into a unified PostgreSQL + Prisma ORM database with Node.js, TypeScript, and React deployed on Ubuntu Server VMs.",
       ],
     },
-    stack: ["TypeScript", "React", "Node.js", "PostgreSQL", "Prisma ORM", "Ubuntu VM"],
+    stack: ["PostgreSQL", "Data Normalization", "Excel → SQL", "TypeScript", "React", "Node.js", "Prisma ORM", "Ubuntu VM"],
   },
   {
     id: "tecnica7-infra",
@@ -782,8 +824,8 @@ export const TECH_SPECS: TechSpecRow[] = [
     ],
   },
   {
-    domain: { es: "Frontend & Tiempo Real", en: "Frontend & Real-Time" },
-    items: ["React", "Next.js", "Tailwind CSS", "HTML5 / CSS3", "WebRTC", "Socket.io", "PWA"],
+    domain: { es: "Frontend & Visualización", en: "Frontend & Visualization" },
+    items: ["React", "Next.js", "Tailwind CSS", "Leaflet / OpenStreetMap (GeoJSON)", "Recharts", "WebRTC", "Socket.io", "PWA"],
   },
   {
     domain: { es: "Cloud, Linux & Infra", en: "Cloud, Linux & Infra" },

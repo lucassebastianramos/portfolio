@@ -76,7 +76,7 @@ const CV_DATA: Record<Locale, CvContent> = {
         org: "Municipalidad de Lomas de Zamora (Sec. de Hábitat y Tierras)",
         period: "Sep 2025 – Dic 2025",
         bullets: [
-          "Desarrollo full-stack de sistema interno de gestión de expedientes (TypeScript, React, Node.js, PostgreSQL, Prisma ORM) desplegado en VM Ubuntu Server con relevamiento directo de usuarios.",
+          "Relevamiento de campo con Product Owners municipales (dominio Ley Pierri) y normalización de múltiples planillas Excel individuales hacia PostgreSQL + Prisma ORM (Node.js/TypeScript/React) sobre VM Ubuntu Server.",
         ],
       },
       {
@@ -189,7 +189,7 @@ const CV_DATA: Record<Locale, CvContent> = {
         org: "Municipality of Lomas de Zamora (Housing & Land Secretariat)",
         period: "Sep 2025 – Dec 2025",
         bullets: [
-          "Built an internal administrative case-tracking system (TypeScript, React, Node.js, PostgreSQL, Prisma ORM) deployed on Ubuntu Server VMs alongside direct end-user discovery.",
+          "Field discovery with municipal Product Owners (Ley Pierri domain) and normalization of siloed per-employee Excel spreadsheets into PostgreSQL + Prisma ORM (Node.js/TypeScript/React) on Ubuntu Server VMs.",
         ],
       },
       {

@@ -28,6 +28,12 @@ Después de editar el CV o las capturas, con el sitio compilado y corriendo, y P
 node scripts/render-assets.mjs http://localhost:3000
 ```
 
+El CV público no lleva teléfono. Para generar uno con teléfono en `private/`, que git ignora:
+
+```bash
+CV_PHONE="+54 11 0000-0000" node scripts/render-assets.mjs http://localhost:3000
+```
+
 El script falla si el CV no entra en una hoja A4.
 
 ## Publicación

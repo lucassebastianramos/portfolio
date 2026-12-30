@@ -27,6 +27,8 @@ export interface ProjectItem {
   stack: string[];
   repoUrl?: string;
   liveUrl?: string;
+  image?: string;
+  imageAlt?: LocalizedText;
   diagramNodes: string[];
 }
 
@@ -283,6 +285,11 @@ export const PROJECTS: ProjectItem[] = [
     stack: ["TypeScript", "React", "Node.js", "WebRTC", "Socket.io", "PostgreSQL 16", "Prisma", "Docker", "Cloudflare Tunnel"],
     repoUrl: "https://github.com/lucassebastianramos/URGROWTHPARTNER",
     liveUrl: "https://urgrowup.com",
+    image: "/projects/timbrarg.png",
+    imageAlt: {
+      es: "Captura real de la plataforma Timbrarg — Timbre Inteligente QR con video WebRTC en vivo",
+      en: "Live screenshot of Timbrarg — Smart QR Doorbell SaaS with real-time WebRTC call UI",
+    },
     diagramNodes: ["QR Hardware", "Socket.io Signal", "WebRTC P2P", "Telegram Bot", "PostgreSQL 16"],
   },
   {
@@ -325,6 +332,11 @@ export const PROJECTS: ProjectItem[] = [
     stack: ["TypeScript", "React", "Express", "PostgreSQL", "Prisma", "Gemini API", "Docker", "Nginx", "Cloudflare"],
     repoUrl: "https://github.com/lucassebastianramos/tecnica7-manuel-sadosky-web",
     liveUrl: "https://www.tecnica7ldz.edu.ar/",
+    image: "/projects/tecnica7.png",
+    imageAlt: {
+      es: "Captura real del portal institucional en producción de E.E.S.T. N°7 Manuel Sadosky",
+      en: "Production screenshot of E.E.S.T. No. 7 Manuel Sadosky official institutional web platform",
+    },
     diagramNodes: ["Cloudflare DNS", "Nginx Proxy", "React SPA", "Express + JWT", "Gemini API + PG"],
   },
   {
@@ -364,6 +376,11 @@ export const PROJECTS: ProjectItem[] = [
       ],
     },
     stack: ["TypeScript", "React", "PostgreSQL", "Prisma", "Mercado Pago SDK", "Cloudflare Tag Gateway", "OCI", "Ubuntu Server"],
+    image: "/projects/estetica-javo.png",
+    imageAlt: {
+      es: "Captura real de la plataforma web corporativa y de reservas de Estética Javo",
+      en: "Screenshot of Estética Javo corporate web platform and online booking flow",
+    },
     diagramNodes: ["Cloudflare Edge", "React Frontend", "Mercado Pago SDK", "API + LLMs", "OCI Ubuntu + SQL"],
   },
   {
@@ -562,6 +579,11 @@ export const PROJECTS: ProjectItem[] = [
       ],
     },
     stack: ["TypeScript", "PWA", "Full-Stack Architecture", "Role-Based Workflows"],
+    image: "/projects/san-lucas.png",
+    imageAlt: {
+      es: "Captura real de la plataforma web y PWA de becas de la Fundación Pastoral Universitaria San Lucas",
+      en: "Screenshot of Fundación Pastoral Universitaria San Lucas scholarships web & PWA platform",
+    },
     diagramNodes: ["Mobile / Desktop PWA", "Auth & Roles", "Scholarship Engine", "Institutional Panel"],
   },
   {

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, ArrowUpRight, Lock, X } from "lucide-react";
 import { LiquidGlassSurface } from "@/components/liquid-glass/LiquidGlassSurface";
@@ -103,6 +104,19 @@ export function ProjectSheet({ project, onClose }: ProjectSheetProps) {
                   <p className="mt-1.5 text-[15px] text-ink-secondary">
                     {t(project.subtitle, locale)}
                   </p>
+
+                  {/* Real interface capture frame inside case study sheet */}
+                  {project.image && (
+                    <div className="relative mt-5 aspect-[16/10] w-full overflow-hidden rounded-2xl border border-hairline bg-subtle">
+                      <Image
+                        src={project.image}
+                        alt={project.imageAlt ? t(project.imageAlt, locale) : project.title}
+                        fill
+                        sizes="(max-width: 640px) 100vw, 560px"
+                        className="scale-[1.015] object-cover object-left-top"
+                      />
+                    </div>
+                  )}
 
                   {/* System Topology Flow */}
                   <div className="mt-6 rounded-2xl border border-hairline bg-surface/85 p-4">

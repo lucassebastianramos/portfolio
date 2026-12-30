@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import Image from "next/image";
 import { motion } from "motion/react";
 import { ArrowRight, ArrowUpRight, Lock } from "lucide-react";
 import { LiquidGlassSurface } from "@/components/liquid-glass/LiquidGlassSurface";
@@ -131,7 +132,20 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
                   <span>{project.year}</span>
                 </div>
 
-                <h3 className="mt-4 text-2xl font-semibold tracking-[-0.025em] text-ink transition-colors group-hover:text-accent">
+                {/* Authentic live application preview frame */}
+                {project.image && (
+                  <div className="relative mt-4 aspect-[16/10] w-full overflow-hidden rounded-[16px] border border-hairline bg-subtle">
+                    <Image
+                      src={project.image}
+                      alt={project.imageAlt ? t(project.imageAlt, locale) : project.title}
+                      fill
+                      sizes={idx === 0 ? "(max-width: 1024px) 100vw, 58vw" : "(max-width: 1024px) 100vw, 42vw"}
+                      className="scale-[1.015] object-cover object-left-top transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.045]"
+                    />
+                  </div>
+                )}
+
+                <h3 className="mt-5 text-2xl font-semibold tracking-[-0.025em] text-ink transition-colors group-hover:text-accent">
                   {project.title}
                 </h3>
                 <p className="mt-1 text-sm font-medium text-ink-secondary">
@@ -214,10 +228,21 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
             className="group grid cursor-pointer grid-cols-1 items-baseline gap-3 border-b border-hairline px-2 py-5 transition-colors hover:bg-surface sm:px-4 md:grid-cols-12 md:gap-4"
           >
             <div className="flex items-center justify-between md:col-span-4 md:block">
-              <div className="flex items-baseline gap-3">
+              <div className="flex items-center gap-3">
                 <span className="font-mono text-[11px] text-ink-tertiary">
                   {project.index}
                 </span>
+                {project.image && (
+                  <div className="relative hidden h-11 w-[74px] shrink-0 overflow-hidden rounded-lg border border-hairline bg-subtle sm:block">
+                    <Image
+                      src={project.image}
+                      alt={project.imageAlt ? t(project.imageAlt, locale) : project.title}
+                      fill
+                      sizes="74px"
+                      className="scale-[1.02] object-cover object-left-top transition-transform duration-300 group-hover:scale-[1.08]"
+                    />
+                  </div>
+                )}
                 <div>
                   <h3 className="text-[15.5px] font-semibold tracking-[-0.015em] text-ink transition-colors group-hover:text-accent">
                     {project.title}
